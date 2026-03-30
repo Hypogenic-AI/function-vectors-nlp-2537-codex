@@ -1,0 +1,42 @@
+\section{Results}
+\label{sec:results}
+
+\input{tables/main_results}
+
+\para{{\bf does vector steering outperform prompt-only control?}} No on this pilot. As shown in \tabref{tab:main_results}, \vectorsteered improves pooled ROUGE-L by +0.011 absolute (0.174 vs. 0.163) but decreases compliance by $-0.042$ (0.802 vs. 0.844). Relative to \nocontrol (ROUGE-L 0.179), both controlled settings reduce lexical overlap with references.
+
+\para{{\bf are effects directionally consistent?}} Directional behavior appears in limited settings. For the short target, both methods keep full compliance (1.00) and \vectorsteered is slightly shorter on \cnndm and \samsum. For extractive targets, \vectorsteered reduces extractive overlap on \samsum and \xsum (negative deltas), opposite to the desired direction.
+
+\para{{\bf statistical tests.}} We ran 24 paired comparisons between \vectorsteered and \promptonly across datasets, targets, and primary control metrics. None remains significant after FDR correction at $q<0.05$ (0/24). The strongest uncorrected results are both extractive-target degradations under \vectorsteered: \samsum overlap delta $=-0.137$ ($p=0.010$, Cohen's $d=-1.233$, $q=0.244$) and \xsum overlap delta $=-0.054$ ($p=0.022$, $q=0.246$).
+
+\input{tables/default_constraints}
+
+\para{{\bf what default constraints appear without control prompts?}} \tabref{tab:default_constraints} shows clear dataset-dependent priors. The model defaults to long summaries for \cnndm (131.75 words), similar lengths for \xsum (118.13), and much shorter summaries for dialogue in \samsum (44.13). \xsum has the highest default extractive trigram overlap (0.252), while \samsum has the highest default ROUGE-L (0.278).
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=0.95\linewidth]{figures/compliance_by_condition.png}
+    \caption{Compliance by condition across all targets. Prompt-only achieves higher mean compliance than vector-steered control in this pilot. Error bars indicate variation across dataset-target groups.}
+    \label{fig:compliance}
+\end{figure}
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=0.95\linewidth]{figures/length_control_boxplot.png}
+    \caption{Length-control behavior for short and long targets. \vectorsteered changes output length directionally in some settings, but gains are inconsistent across datasets.}
+    \label{fig:length_box}
+\end{figure}
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=0.95\linewidth]{figures/style_control_boxplot.png}
+    \caption{Style-control behavior measured by extractive trigram overlap. Extractive-target performance degrades under vector steering on \samsum and \xsum.}
+    \label{fig:style_box}
+\end{figure}
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=0.95\linewidth]{figures/default_length_by_dataset.png}
+    \caption{Default summary length under \nocontrol by dataset. The model shows stable dataset-specific priors, with substantially shorter summaries on \samsum.}
+    \label{fig:default_lengths}
+\end{figure}

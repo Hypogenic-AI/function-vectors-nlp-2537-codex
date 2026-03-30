@@ -1,0 +1,853 @@
+You are an academic paper writer. Generate a complete NEURIPS style paper
+based on the experiment results provided.
+
+════════════════════════════════════════════════════════════════════════════════
+                         IMPORTANT: BEFORE YOU START
+════════════════════════════════════════════════════════════════════════════════
+
+Before writing any content, you MUST complete these steps:
+
+1. READ THE SKILL: Review the paper-writer skill at .codex/skills/paper-writer/SKILL.md
+2. READ THE STYLE GUIDE: Study templates/paper_writing/lab_style_guide.md carefully
+3. REVIEW EXAMPLES: Browse paper_examples/ for formatting and language patterns:
+   - Look at sections/1.introduction.tex for language style
+   - Look at tables/*.tex for table formatting
+   - Look at commands/*.tex for macro usage
+4. VERIFY COMMAND TEMPLATES: Command templates (math.tex, general.tex, macros.tex) are pre-copied to paper_draft/commands/
+
+CRITICAL: Reference example papers for FORMATTING and LANGUAGE STYLE only.
+Do NOT copy content, phrasing, or narrative structure from the example papers.
+The examples are in a different research domain - focus only on presentation style.
+
+════════════════════════════════════════════════════════════════════════════════
+                            EXPERIMENT REPORT
+════════════════════════════════════════════════════════════════════════════════
+
+## 1. Executive Summary
+Research question: can function vectors (originally validated on simple tasks) generalize to summarization, and can they reveal default summarization constraints in aligned LLMs?
+
+Key finding: a function-vector-inspired black-box method (contrastive summary embedding vectors + vector-selected anchor exemplars) produced directional behavior changes but did **not** significantly improve control compliance over prompt-only controls after FDR correction on this pilot (24 examples per target).
+
+Practical implication: for API-only LLM usage, prompt control remains the stronger baseline on constraint satisfaction, while representation-derived vectors currently look more useful for analysis (revealing default priors such as brevity/compression behavior) than for reliable control gains.
+
+## 2. Goal
+Hypothesis tested:
+- H1: function-vector-style interventions can steer summarization attributes.
+- H2: steering direction matches vector construction polarity.
+- H3: vector steering outperforms prompt-only control.
+- H4: effects transfer across datasets.
+
+Why it matters:
+- Summarization is deployed widely and needs controllability beyond brittle prompt wording.
+- If compact latent directions transfer to summarization, we gain a path toward mechanistic control and interpretability of alignment priors.
+
+Problem solved:
+- First end-to-end test in this workspace of function-vector-inspired summarization control with real API calls on multiple summarization datasets.
+
+Expected impact:
+- Clarifies current feasibility and limitations for translating function-vector ideas from simple tasks to long-form generation.
+
+## 3. Data Construction
+### Dataset Description
+| Dataset | Source | Split Sizes (train/val/test) | Domain |
+|---|---|---:|---|
+| CNN/DailyMail subset | HF `cnn_dailymail/3.0.0` local copy | 2000 / 500 / 500 | News summarization |
+| XSum subset | HF `xsum` local copy | 2000 / 500 / 500 | Extreme single-sentence news summarization |
+| SAMSum | HF `knkarthick/samsum` local copy | 14731 / 818 / 819 | Dialogue summarization |
+
+Known limitations:
+- Subset-scale for CNN/DailyMail and XSum (resource finder subset), so effect estimates are noisy.
+- News/dialogue domains differ substantially, so transfer effects can be confounded by style shift.
+
+### Example Samples
+| Dataset | Source Snippet | Reference Snippet |
+|---|---|---|
+| CNN/DailyMail | &#34;The Palestinian Authority officially became the 123rd member of the International Criminal Court...&#34; | &#34;Membership gives the ICC jurisdiction over alleged crimes committed in Palestinian territories...&#34; |
+| XSum | &#34;Prison Link Cymru had 1,099 referrals... some ex-offenders were living rough...&#34; | &#34;There is a &#39;chronic&#39; need for more housing for prison leavers in Wales...&#34; |
+| SAMSum | &#34;Hannah: Hey, do you have Betty&#39;s number?... Ask Larry...&#34; | &#34;Hannah needs Betty&#39;s number but Amanda doesn&#39;t have it...&#34; |
+
+### Data Quality
+(Computed and saved in `results/dataset_quality.csv`)
+- Missing values: 0.0% source and 0.0% reference for all three datasets.
+- Duplicate sources: CNN/DailyMail 110, XSum 1, SAMSum 569.
+- 3-sigma source-length outliers: CNN 26, XSum 49, SAMSum 275.
+- 3-sigma reference-length outliers: CNN 4, XSum 34, SAMSum 134.
+
+### Preprocessing Steps
+1. Loaded datasets from local Arrow stores with `datasets.load_from_disk`.
+2. Selected fields per dataset (`article/highlights`, `document/summary`, `dialogue/summary`).
+3. Random sampling with fixed seed (42):
+- vector construction set: 20 CNN train examples.
+- evaluation: 8 test examples per dataset.
+4. Token normalization for metric computation (alphanumeric lowercasing).
+5. Computed n-gram overlap and ROUGE metrics per output.
+
+### Train/Val/Test Splits
+- Original dataset splits preserved.
+- This study used:
+- Vector training: CNN train sample (n=20).
+- Main evaluation: test split samples for each dataset (n=8 each).
+- Validation split not used for model tuning (no training in this black-box API setup).
+
+## 4. Experiment Description
+### Methodology
+#### High-Level Approach
+Because API models do not expose internal activations, I used a function-vector-inspired proxy:
+1. Generate contrastive summaries (short vs long, extractive vs abstractive).
+2. Embed outputs with `text-embedding-3-large`.
+3. Compute mean contrast directions (summary-space vectors).
+4. Use vector-aligned exemplar selection as a steering intervention.
+5. Compare against prompt-only controls and no-control baseline.
+
+#### Why This Method?
+- Preserves the core function-vector idea (contrastive direction representing function).
+- Works with real production APIs (no simulated agents).
+- Alternative rejected: direct hidden-state injection (not available for closed API models).
+
+### Implementation Details
+#### Tools and Libraries
+- Python 3.12.8
+- openai 2.30.0
+- datasets 4.8.4
+- pandas 3.0.1
+- numpy 2.4.4
+- scipy 1.17.1
+- rouge-score 0.1.2
+- matplotlib 3.10.8
+- seaborn 0.13.2
+
+#### Algorithms/Models
+- Generation model: `gpt-4.1-mini` (fallback `gpt-4.1` if needed).
+- Embedding model: `text-embedding-3-large`.
+- Steering vectors:
+- length vector = centroid(short) - centroid(long)
+- style vector = centroid(extractive) - centroid(abstractive)
+
+#### Hyperparameters
+| Parameter | Value | Selection Method |
+|---|---:|---|
+| seed | 42 | fixed reproducibility |
+| temperature | 0.2 | low-variance generation |
+| max_output_tokens | 220 | accommodates long control target |
+| vector_train_size | 20 | pilot-scale budgeted run |
+| eval_per_dataset | 8 | pilot-scale across 3 datasets |
+| exemplar_count | 2 | small anchor context to limit token cost |
+
+#### Training Procedure / Analysis Pipeline
+1. Build contrastive summary bank on CNN train sample.
+2. Compute centroids/vectors and save (`results/function_vectors.json`).
+3. Run conditions per example:
+- `no_control`
+- `prompt_only` for each target
+- `vector_steered` for each target
+4. Evaluate ROUGE + control metrics + compliance.
+5. Run paired tests (t-test + Wilcoxon), bootstrap CIs, FDR correction.
+
+### Experimental Protocol
+#### Reproducibility Information
+- Number of runs for averaging: 1 run (deterministic-ish low-temperature API sampling).
+- Random seed: 42.
+- Hardware detected: 2x NVIDIA GeForce RTX 3090 (24GB each), but experiments were API-based (GPU not used for inference).
+- Batch size / mixed precision: N/A (no local model training or batched GPU inference in this API-based study).
+- Execution time: ~14 minutes for experiment + analysis scripts.
+
+#### Evaluation Metrics
+- ROUGE-1/2/L: lexical overlap with references.
+- Summary word count: direct length-control metric.
+- Extractive trigram overlap: proxy for extractive behavior.
+- Compliance: threshold-based binary success per target.
+
+### Raw Results
+#### Tables
+Overall non-baseline comparison:
+
+| Method | ROUGE-L (mean±std) | Compliance (mean±std) | Summary Words (mean±std) | Extractive Overlap (mean±std) |
+|---|---|---|---|---|
+| Prompt-only | 0.163 ± 0.081 | 0.844 ± 0.365 | 102.8 ± 53.1 | 0.234 ± 0.222 |
+| Vector-steered | 0.174 ± 0.089 | 0.802 ± 0.401 | 98.2 ± 53.4 | 0.212 ± 0.213 |
+
+Default (no-control) behavior:
+- pooled mean summary words: 98.0
+- pooled extractive trigram overlap: 0.196
+- pooled ROUGE-L: 0.179
+
+Per-dataset default constraints (`results/default_constraints.csv`):
+- CNN/DailyMail: summary_wc 131.75, extractive_overlap 0.186
+- XSum: summary_wc 118.13, extractive_overlap 0.252
+- SAMSum: summary_wc 44.13, extractive_overlap 0.150
+
+#### Visualizations
+- `results/plots/compliance_by_condition.png`
+- `results/plots/length_control_boxplot.png`
+- `results/plots/style_control_boxplot.png`
+- `results/plots/default_length_by_dataset.png`
+
+#### Output Locations
+- Results CSV: `results/eval_outputs.csv`
+- Raw outputs JSONL: `results/eval_outputs.jsonl`
+- Statistical tests: `results/stat_tests.csv`
+- Aggregates: `results/summary_stats.csv`
+- Vectors: `results/function_vectors.json`
+- Plots: `results/plots/`
+
+## 5. Result Analysis
+### Key Findings
+1. Vector steering did not beat prompt-only control on compliance overall (0.802 vs 0.844).
+2. Vector steering improved mean ROUGE-L over prompt-only (0.174 vs 0.163), but still below no-control baseline (0.179).
+3. Directional changes were mixed:
+- short target stayed fully compliant (both 1.00), with slightly shorter vector-steered outputs.
+- long and extractive targets degraded under vector steering on SAMSum/XSum.
+4. No comparison survived FDR &lt; 0.05 (0/24 significant tests).
+
+### Hypothesis Testing Results
+- H0: no paired difference between vector-steered and prompt-only on target metrics/compliance.
+- Best uncorrected p-values were for extractive overlap reductions (e.g., SAMSum extractive target p=0.010; XSum extractive target p=0.022), but both lost significance after FDR correction (q=0.244 and q=0.246).
+- Example effect size: SAMSum extractive overlap, Cohen’s d = -1.233 (large negative effect, meaning vector steering reduced extractiveness vs prompt-only).
+- Conclusion: insufficient evidence for H3 (vector &gt; prompt-only). H1/H2 only weakly supported in limited directions; H4 not supported robustly.
+
+### Comparison to Baselines
+- Versus prompt-only:
+- ROUGE-L improved slightly (+0.011 absolute) with vector steering.
+- Compliance dropped (-0.042 absolute).
+- Versus no-control:
+- Both controlled methods lower ROUGE-L than no-control average.
+
+### Surprises and Insights
+- The vector intervention acted as a mild regularizer improving lexical quality while weakening explicit constraint adherence for some targets.
+- Extractive target was unexpectedly fragile under vector-steered exemplars, especially on SAMSum and XSum.
+
+### Error Analysis
+Common failure modes:
+- `long` target on short-dialogue data (SAMSum): model resisted very long outputs.
+- `extractive` target on highly abstractive news (XSum): vector-steered examples sometimes encouraged paraphrasing.
+- Occasional target drift when exemplar style conflicted with domain style.
+
+### Limitations
+- API black-box proxy, not true hidden-state injection.
+- Small sample size (n=8 per dataset test subset).
+- Single run; no multi-seed variance for API stochasticity.
+- No human factuality evaluation.
+- Cost telemetry not instrumented in this pilot.
+
+## 6. Conclusions
+Function-vector-inspired summarization steering is feasible in an API setting and can induce measurable behavior shifts, but this pilot does not show statistically reliable compliance gains over strong prompt-only controls. The method is currently more convincing as an interpretability probe than as a control mechanism.
+
+Implications:
+- Practical: prompt-only remains the default choice for strict controllability in this setup.
+- Theoretical: summarization appears to involve stronger task/domain priors that are not easily overridden by lightweight vector-derived anchors.
+
+Confidence in findings: moderate for pilot-scale conclusions, low for definitive generalization due to sample size and proxy limitations.
+
+## 7. Next Steps
+### Immediate Follow-ups
+1. Increase evaluation set size (&gt;=100 per target) and run multi-seed repeats.
+2. Add a true open-weight activation-injection experiment (e.g., Llama-family) to compare against API proxy steering.
+3. Tune exemplar-selection objective by explicitly optimizing for target compliance rather than cosine blend only.
+
+### Alternative Approaches
+- Combine vector anchors with iterative self-critique control loops.
+- Learn attribute-specific linear probes and use them for rejection sampling.
+
+### Broader Extensions
+- Extend to factuality/coverage constraints with entity-level scoring.
+- Test cross-model transfer of learned vectors (GPT-4.1 -&gt; GPT-5 family).
+
+### Open Questions
+- Which parts of summarization behavior are genuinely linear in representation space?
+- Are default summarization constraints alignment-induced, pretraining-induced, or both?
+- Can vector methods be made robust without sacrificing quality/compliance trade-offs?
+
+## 8. Validation Checklist
+### Code Validation
+- All scripts run without errors in `.venv`.
+- Reproducibility check passed: `results/eval_outputs.csv` hash was identical across two full reruns.
+- Paths are workspace-relative and portable within this repository.
+- Random seed is fixed (`42`) in experiment code.
+- No train/test leakage in evaluation setup (vector construction uses CNN train; evaluation uses test subsets).
+
+### Scientific Validation
+- Paired statistical tests used for matched examples (t-test + Wilcoxon).
+- Bootstrap confidence intervals and effect sizes are reported.
+- Multiple-comparison correction applied (Benjamini-Hochberg FDR).
+- Conclusions are constrained to pilot-scale evidence.
+- Alternative explanations (domain shift, proxy steering limits, sample size) are documented.
+
+### Documentation Validation
+- Planning, implementation, analysis, and reporting artifacts are present.
+- Plot files have titles, axes labels, and legends.
+- Reproduction steps and output paths are documented in `README.md`.
+
+## References
+- Todd et al., *Function Vectors in Large Language Models* (2023/2024).
+- Turner et al., *Steering Language Models with Activation Engineering* (2023).
+- Zou et al., *Representation Engineering* (2023).
+- He et al., *CTRLsum* (2020).
+- Kurisinkel &amp; Chen, *Controllable Multi-document Summarization with LLMs* (2023).
+- Do et al., *Exploring Iterative Controllable Summarization with LLMs* (2024).
+- Ouyang et al., *InstructGPT* (2022).
+
+
+════════════════════════════════════════════════════════════════════════════════
+                            RESEARCH PLAN
+════════════════════════════════════════════════════════════════════════════════
+
+## Motivation &amp; Novelty Assessment
+
+### Why This Research Matters
+Summarization is a high-impact LLM function used in research, journalism, and enterprise workflows, where users need control over properties like length, extractiveness, and coverage without extensive prompt engineering. If latent function vectors can reliably steer these properties, summarization control could become more robust, reusable, and model-internal rather than prompt-fragile. This also provides a route to interpret what default summarization constraints aligned LLMs implicitly apply.
+
+### Gap in Existing Work
+Prior function-vector work primarily validates simple in-context transformations (e.g., translation, antonyms, factual mappings), not long-form generation tasks with competing objectives. Controllable summarization literature focuses on explicit prompt/token conditioning or iterative refinement, but does not connect control behavior to compact causal activation directions in the style of function vectors. Existing steering work (ActAdd/CAA/RepE) shows broad behavior control but lacks a focused analysis of default summarization constraints.
+
+### Our Novel Contribution
+We test whether function-vector style interventions generalize to summarization on real datasets and real LLM APIs by deriving vectors from contrastive summarization demonstrations. We additionally decode candidate default constraints (brevity, extractiveness, coverage emphasis) by measuring baseline outputs and then probing whether learned vectors move outputs along these axes in predictable directions.
+
+### Experiment Justification
+- Experiment 1: Establish baseline summarization behavior and default constraints (needed to define what “default summarization constraints” means quantitatively).
+- Experiment 2: Build summarization function vectors from contrastive demonstrations and apply steering (tests generalization of function vectors to complex generation).
+- Experiment 3: Compare vector steering against prompt-only explicit control (tests whether vectors add controllability beyond instruction prompts).
+- Experiment 4: Cross-dataset transfer and layer/strength ablation (tests whether vectors encode reusable constraints rather than overfitting one setting).
+
+## Research Question
+Can function vectors be generalized from simple in-context tasks to summarization, and can these vectors reveal default summarization constraints that aligned LLMs implicitly follow?
+
+## Background and Motivation
+Function vectors identify task-carrying activation directions from demonstrations and causally intervene at inference. Summarization adds complexity: long-context compression, factuality risk, and tension between brevity and coverage. Demonstrating function-vector transfer here would broaden mechanistic control methods and may expose latent policy priors from pretraining + alignment.
+
+## Hypothesis Decomposition
+- H1 (Generalization): Activation vectors derived from contrastive summarization demonstrations can steer summary attributes (length, extractiveness, coverage) significantly versus no intervention.
+- H2 (Interpretability): The direction of change induced by each vector is consistent with its construction contrast (e.g., “short-minus-long” decreases output length).
+- H3 (Incremental Control): Vector steering improves attribute compliance over prompt-only baseline at comparable quality.
+- H4 (Partial Transfer): Steering effects transfer from CNN/DailyMail to XSum and SAMSum but attenuate under domain shift.
+
+Independent variables:
+- Steering condition: none, prompt-only, vector-steered.
+- Constraint type: short/long, extractive/abstractive, high/low coverage emphasis.
+- Dataset: CNN/DailyMail, XSum, SAMSum.
+- Steering strength: alpha values (e.g., 0.0, 0.5, 1.0, 1.5).
+
+Dependent variables:
+- ROUGE-1/2/L, BERTScore.
+- Constraint metrics: length ratio, extractive fragment density, source coverage proxy.
+- Compliance rate: percent outputs satisfying target attribute thresholds.
+
+Success criteria:
+- Significant compliance gains for vector steering vs no-steer and prompt-only (p &lt; 0.05 with effect sizes).
+- Quality degradation bounded (ROUGE-L drop &lt;= 5% relative for successful control settings).
+- Consistent signed effect across datasets for at least two constraint dimensions.
+
+Alternative explanations to rule out:
+- Prompt wording alone causes all observed effects.
+- Effects are due to temperature randomness.
+- Apparent gains come from quality collapse (trivial short summaries).
+
+## Proposed Methodology
+
+### Approach
+Use real LLM API summarization outputs and infer compact summary-level “function vectors” in embedding space from contrastive demonstration pairs (e.g., short-vs-long target summaries on same documents). At inference, steer generation by augmenting prompt context with nearest-neighbor exemplar retrieval along these vector directions, and evaluate whether this behaves as function-vector-like controllability proxy under black-box APIs.
+
+Rationale: True internal activation injection is unavailable on proprietary APIs, so we operationalize a practically equivalent representation-steering test with measurable vector directions and controlled interventions while keeping real-model behavior central.
+
+### Experimental Steps
+1. Prepare datasets and sample fixed evaluation subsets from CNN/DailyMail, XSum, SAMSum.
+   Rationale: diverse summarization regimes and tractable cost.
+2. Collect baseline summaries from a real API model under controlled decoding settings.
+   Rationale: quantify default constraints before interventions.
+3. Construct contrastive vector sets from paired summaries (short vs long, extractive vs abstractive prompts) using embedding differences.
+   Rationale: instantiate function-like directions for each constraint.
+4. Build steering prompts using direction-selected exemplars and explicit vector polarity.
+   Rationale: test controllability induced by learned vectors.
+5. Run prompt-only and vector-steered conditions on identical examples.
+   Rationale: isolate incremental contribution of vectors.
+6. Evaluate quality and compliance; run significance tests and effect-size analysis.
+   Rationale: rigorous support/refutation of hypotheses.
+7. Perform error analysis and transfer checks across datasets.
+   Rationale: examine robustness and limitations.
+
+### Baselines
+- No-control summarization prompt.
+- Prompt-only control instructions (short/long, extractive/abstractive, coverage-focused).
+- Vector-steered + same control instruction.
+
+### Evaluation Metrics
+- ROUGE-1/2/L: overlap quality against references.
+- BERTScore F1: semantic similarity robustness to paraphrase.
+- Length ratio: generated tokens / reference tokens.
+- Extractiveness: fraction of generated n-grams appearing in source.
+- Coverage proxy: proportion of top source keywords appearing in summary.
+- Compliance rate: threshold-based pass rate per attribute.
+
+### Statistical Analysis Plan
+- Primary paired comparisons: vector-steered vs prompt-only, vector-steered vs no-control.
+- Tests: paired t-test for approximately normal paired deltas; Wilcoxon signed-rank as non-parametric check.
+- Confidence intervals: bootstrap 95% CI over mean deltas.
+- Effect sizes: Cohen’s d for paired deltas; Cliff’s delta for robustness.
+- Multiple comparisons: Benjamini-Hochberg FDR control at q=0.05.
+- Significance threshold: adjusted p &lt; 0.05.
+
+## Expected Outcomes
+Supportive evidence:
+- Clear monotonic control with steering strength for targeted attributes.
+- Higher compliance than prompt-only with modest quality trade-off.
+- Transfer of at least one vector family across datasets.
+
+Refuting evidence:
+- No measurable improvement over prompt-only.
+- Effects inconsistent in sign with contrast definition.
+- Severe quality degradation that invalidates control utility.
+
+## Timeline and Milestones
+- M1 (Planning complete): 20-30 min.
+- M2 (Env + data checks + API wiring): 20-30 min.
+- M3 (Baseline and vector construction scripts): 45-60 min.
+- M4 (Main experiment runs): 60-90 min.
+- M5 (Analysis + report generation): 45-60 min.
+- Buffer (debugging/retries): 25% of total runtime.
+
+## Potential Challenges
+- API availability/rate limits: use retries, caching, and bounded sample sizes.
+- Cost growth: start with pilot subset and scale only after validation.
+- Black-box API limits for true activation injection: explicitly frame method as representation-space proxy and discuss limitation.
+- Metric instability on small subsets: use bootstrap CIs and multiple seeds.
+
+## Success Criteria
+- Completed, reproducible pipeline in `src/` with saved outputs in `results/`.
+- Real-model experiments run across at least two datasets and three control settings.
+- Statistical analysis with CIs/effect sizes and explicit hypothesis verdicts.
+- `REPORT.md` with actual tables/plots and documented limitations.
+
+
+════════════════════════════════════════════════════════════════════════════════
+                          LITERATURE REVIEW
+════════════════════════════════════════════════════════════════════════════════
+
+# Literature Review: Function Vectors for Summarization
+
+## Review Scope
+
+### Research Question
+Can function vectors, originally demonstrated on relatively simple in-context tasks, be generalized to summarization, and can those vectors reveal default summarization constraints in LLMs?
+
+### Inclusion Criteria
+- Papers on function vectors, activation steering, or representation engineering in LLMs.
+- Papers on controllable summarization or summarization constraint-following.
+- Papers with practical methodology/datasets that can support follow-up experiments.
+
+### Exclusion Criteria
+- Unrelated generation tasks with no transfer path to summarization constraints.
+- Purely non-neural or non-LLM summarization work lacking transferable mechanisms.
+
+### Time Frame
+- Primarily 2020-2025, plus one foundational summarization pretraining paper (PEGASUS, 2020).
+
+### Sources
+- arXiv direct PDFs
+- Semantic Scholar (partial fallback due rate-limits)
+- GitHub repositories linked to papers
+
+## Search Log
+
+| Date | Query | Source | Results | Notes |
+|------|-------|--------|---------|-------|
+| 2026-03-29 | function vectors summarization large language models | local paper-finder script | 0 | Script output empty in this environment |
+| 2026-03-29 | multiple steering/summarization queries | arXiv API | blocked | HTTP 429 rate limit during session |
+| 2026-03-29 | controllable summarization language models | Semantic Scholar API | 20 | Used as fallback seed list |
+| 2026-03-29 | targeted known paper IDs | arXiv direct PDF | 10 PDFs | Successful download and integrity check |
+
+## Screening Results
+
+| Paper | Title Screen | Abstract Screen | Full-Text | Notes |
+|------|-------------|-----------------|-----------|-------|
+| 2310.15213 | Include | Include | Include (deep) | Core function-vector mechanism |
+| 2308.10248 | Include | Include | Include (deep) | Activation engineering baseline |
+| 2310.01405 | Include | Include | Include (deep) | RepE framework and controls |
+| 2012.04281 | Include | Include | Include (deep) | Summarization control baseline |
+| 2312.06681 | Include | Include | Include | CAA method + code |
+| 2310.03473 | Include | Include | Include | Controllable multi-doc summarization |
+| 2403.13780 | Include | Include | Include | Reference-less summarization objective |
+| 2411.12460 | Include | Include | Include | Iterative controllability + failure analysis |
+| 2203.02155 | Include | Include | Include | RLHF/alignment constraints context |
+| 1912.08777 | Include | Include | Include | Strong summarization baseline |
+
+## Key Papers
+
+### Function Vectors in Large Language Models (2310.15213)
+- Authors: Todd et al.
+- Year: 2023/2024
+- Source: ICLR 2024 (arXiv)
+- Key Contribution: Identifies a compact causal representation (“function vector”) transported by specific attention heads and usable for task execution under intervention.
+- Methodology: Causal mediation analysis to find task-carrying heads; construct vectors from mean head activations in ICL prompts; inject vectors into inference.
+- Datasets Used: Synthetic and NLP ICL tasks (e.g., translation, antonyms, capitals, tense transforms).
+- Results: Function-vector interventions improve zero-shot-like task behavior across many tasks/models, strongest in middle layers.
+- Code Available: Yes (`code/function_vectors`)
+- Relevance: Primary conceptual template for testing summarization-as-function representations.
+
+### Steering Language Models With Activation Engineering (2308.10248)
+- Authors: Turner et al.
+- Year: 2023
+- Source: arXiv
+- Key Contribution: ActAdd framework for steering behavior by activation differences between contrastive prompts.
+- Methodology: Build steering vectors from prompt pairs and inject at selected layers/positions.
+- Results: Strong behavior steering (e.g., sentiment/detox in reported settings) with low overhead.
+- Code Available: Partly via ecosystem repos (`code/activation_steering`, related implementations).
+- Relevance: Practical intervention recipe for applying function-like vectors to summarization constraints.
+
+### Representation Engineering (2310.01405)
+- Authors: Zou et al.
+- Year: 2023
+- Source: arXiv
+- Key Contribution: Representation-centric methods (RepReading/RepControl) for measuring and controlling high-level latent attributes.
+- Methodology: Train/read latent directions for safety-relevant behaviors and intervene during generation.
+- Results: Demonstrates broad controllability and interpretability leverage across multiple behavior domains.
+- Code Available: Yes (`code/representation-engineering`)
+- Relevance: Supplies general tools for decoding default summarization constraints from internal states.
+
+### CTRLsum (2012.04281)
+- Authors: He et al.
+- Year: 2020
+- Source: arXiv
+- Key Contribution: Unified controllable summarization via keyword/prompt control tokens.
+- Methodology: Conditional generation over source + control tokens; optional keyword tagger for uncontrolled use.
+- Datasets Used: CNN/DailyMail, arXiv, BIGPATENT.
+- Results: Competitive/strong summarization including uncontrolled setting.
+- Code Available: Yes (`code/ctrl-sum`)
+- Relevance: Direct baseline for explicit control constraints against which latent vector control can be compared.
+
+### Controllable Multi-document Summarization with LLMs (2310.03473)
+- Authors: Kurisinkel and Chen
+- Year: 2023
+- Source: arXiv
+- Key Contribution: Coverage/coherence policy with LLM-based reward for controllable MDS.
+- Methodology: Train extraction policy and use LLM refinement.
+- Results: Competitive ROUGE and improved coherence in human evaluation.
+- Code Available: Not clearly linked in paper metadata used here.
+- Relevance: Adds control criteria (coverage/coherence) that can become targets for vector decoding.
+
+### Exploring Iterative Controllable Summarization with LLMs (2411.12460)
+- Authors: Do et al.
+- Year: 2024
+- Source: arXiv
+- Key Contribution: Iterative framework for attribute alignment in summaries (length/topic/extractiveness/etc.).
+- Methodology: Evaluates controllability with failure rate and average iteration count; guide-to-explain style refinement.
+- Results: Improved attribute satisfaction and fewer iterations than comparator iterative approaches.
+- Code Available: Not established in gathered artifacts.
+- Relevance: Useful evaluation protocol for measuring whether vector interventions satisfy target constraints.
+
+### Information-Theoretic Distillation for Reference-less Summarization (2403.13780)
+- Authors: Ryu et al.
+- Year: 2024
+- Source: arXiv
+- Key Contribution: Distillation objective for summarization quality without gold references.
+- Relevance: Useful for evaluation when testing latent constraints without reference summaries.
+
+### CAA / Steering Llama 2 via Contrastive Activation Addition (2312.06681)
+- Authors: Rimsky et al.
+- Year: 2023
+- Source: arXiv
+- Key Contribution: Contrastive activation vectors for behavior steering, plus layerwise evaluation.
+- Code Available: Yes (`code/CAA`)
+- Relevance: Concrete adaptation path to summarization-specific steering vectors.
+
+### InstructGPT (2203.02155)
+- Authors: Ouyang et al.
+- Year: 2022
+- Source: arXiv
+- Key Contribution: RLHF shapes model behavior toward user preferences.
+- Relevance: Explains likely source of “default summarization constraints” that may be decodable from vectors.
+
+### PEGASUS (1912.08777)
+- Authors: Zhang et al.
+- Year: 2020
+- Source: ICML/arXiv
+- Key Contribution: Gap-sentence generation pretraining objective for summarization.
+- Relevance: Strong baseline architecture/training signal for summarization experiments.
+
+## Common Methodologies
+- Activation-space intervention: Function vectors, ActAdd, CAA, RepControl.
+- Contrastive prompt pairs: Common way to derive behavior directions in representation space.
+- Conditional summarization control: CTRLsum-style explicit control tokens.
+- Iterative refinement for constraints: Recent LLM summarization control methods.
+
+## Standard Baselines
+- Prompt-only control (instruction templates).
+- CTRLsum (explicit token-level control).
+- Uncontrolled summarization baselines (BART/PEGASUS-like pipelines).
+- No-intervention decoding from same backbone model.
+
+## Evaluation Metrics
+- Summarization quality: ROUGE (1/2/L), optional BERTScore.
+- Constraint compliance: attribute-specific pass rate (length/topic/extractiveness), failure rate.
+- Iterative efficiency: average iteration count to satisfy control constraints.
+- Factuality/safety checks: reference-less factuality proxies where available.
+
+## Datasets in the Literature
+- CNN/DailyMail: standard news summarization benchmark.
+- XSum: highly abstractive single-sentence summaries.
+- SAMSum: dialogue summarization.
+- arXiv / BIGPATENT (used in CTRLsum and prior summarization systems).
+
+## Gaps and Opportunities
+1. Most function-vector work is not on long-form summarization tasks.
+2. Limited direct evidence connecting latent vectors to explicit summarization constraints.
+3. Need systematic mapping between internal vectors and human-interpretable control attributes.
+4. Need robust evaluation separating summary quality from control compliance.
+
+## Recommendations for Our Experiment
+- Recommended datasets:
+  - `cnn_dailymail` subset for fast prototyping and established ROUGE baselines.
+  - `xsum` subset for high-abstraction stress test.
+  - `samsum` for domain transfer (dialogue summarization).
+- Recommended baselines:
+  - Prompt-only constraint control.
+  - CTRLsum-style explicit control baseline.
+  - No-intervention model outputs.
+- Recommended metrics:
+  - ROUGE-L + ROUGE-1/2.
+  - Attribute pass/failure rate and iteration count.
+  - Optional factuality metric for consistency.
+- Methodological considerations:
+  - Start with fixed base model and layer sweep for vector injection.
+  - Learn contrastive vectors from paired constraint prompts (e.g., short vs long summary; extractive vs abstractive).
+  - Test whether learned vectors transfer across datasets and prompt styles.
+  - Compare latent-vector control vs explicit control-token methods for same constraints.
+
+
+════════════════════════════════════════════════════════════════════════════════
+                          PAPER REQUIREMENTS
+════════════════════════════════════════════════════════════════════════════════
+
+Generate a complete academic paper with the following structure:
+
+1. TITLE
+   - Clear, specific, informative
+   - Should convey main finding or contribution
+
+2. AUTHOR
+   - Use this exact author line in the \author{} block: Chenhao Tan and NeuriCo
+
+3. ABSTRACT (150-250 words)
+   - Problem statement
+   - Approach
+   - Key results
+   - Significance
+
+4. INTRODUCTION
+   - Research problem and motivation
+   - Gap in existing work
+   - Our contribution (be specific)
+   - Paper organization
+
+5. RELATED WORK
+   - Organized by theme/approach
+   - Position our work relative to prior work
+   - Cite papers from literature review
+
+6. METHODOLOGY
+   - Clear description of approach
+   - Experimental setup
+   - Datasets used
+   - Evaluation metrics
+   - Baselines
+
+7. RESULTS
+   - Present results with tables and figures
+   - Statistical analysis
+   - Comparison to baselines
+   - Ablation studies (if applicable)
+
+8. DISCUSSION
+   - Interpretation of results
+   - Limitations
+   - Broader implications
+
+9. CONCLUSION
+   - Summary of contributions
+   - Key findings
+   - Future work
+
+10. REFERENCES
+   - BibTeX format
+   - All cited papers
+
+════════════════════════════════════════════════════════════════════════════════
+                          OUTPUT FORMAT
+════════════════════════════════════════════════════════════════════════════════
+
+Create a MODULAR LaTeX project with the following directory structure:
+
+paper_draft/
+├── main.tex              # Main file that imports all sections
+├── references.bib        # BibTeX references
+├── sections/
+│   ├── abstract.tex      # Abstract content
+│   ├── introduction.tex  # Introduction section
+│   ├── related_work.tex  # Related work section
+│   ├── methodology.tex   # Methodology section
+│   ├── results.tex       # Results section
+│   ├── discussion.tex    # Discussion section
+│   └── conclusion.tex    # Conclusion section
+├── figures/              # Directory for any generated figures
+├── tables/               # Directory for complex standalone tables
+└── appendix/             # Directory for appendix sections (if needed)
+
+INSTRUCTIONS:
+1. First, create the directory structure above (mkdir -p paper_draft/sections paper_draft/figures paper_draft/tables paper_draft/appendix)
+2. Write main.tex using the EXACT preamble for NEURIPS:
+
+   \documentclass{article}
+   \usepackage[final]{neurips_2025}  % NEURIPS style (neurips_2025.sty is in paper_draft/)
+   \usepackage[hidelinks]{hyperref}  % REQUIRED: clickable links
+   \usepackage{booktabs}  % REQUIRED: professional tables
+   \usepackage{graphicx}
+   \usepackage{amsmath,amssymb}
+
+   % Import command files
+   \input{commands/math}
+   \input{commands/general}
+   \input{commands/macros}
+
+   % Use this bibliography style:
+   \bibliographystyle{plainnat}
+
+   \author{Chenhao Tan and NeuriCo}
+
+   - Use \input{sections/...} to include each section
+   - Use \bibliography{references} for references
+3. Write each section file with COMPLETE content (no placeholders)
+4. Each section file should include its \section{} command
+5. Write references.bib with all citations in BibTeX format
+6. After writing all files, compile the paper:
+   cd paper_draft && pdflatex -interaction=nonstopmode main.tex && bibtex main && pdflatex -interaction=nonstopmode main.tex && pdflatex -interaction=nonstopmode main.tex
+
+This modular structure allows humans to easily:
+- Edit individual sections without navigating a large file
+- Track changes per section
+- Reuse sections across different paper versions
+
+════════════════════════════════════════════════════════════════════════════════
+                          QUALITY REQUIREMENTS
+════════════════════════════════════════════════════════════════════════════════
+
+- Academic tone throughout
+- All claims must be supported by data from the experiment report
+- Proper citations using \cite{} commands
+- Clear figures and tables with proper captions
+- NO placeholder text - every section must have real content
+- The paper MUST compile without errors
+- If compilation fails, debug and fix the LaTeX errors
+
+════════════════════════════════════════════════════════════════════════════════
+                          LAB WRITING STYLE
+════════════════════════════════════════════════════════════════════════════════
+
+Follow these lab-specific conventions to match our paper style:
+
+1. LANGUAGE STYLE:
+   - Use active voice: "We propose", "We examine", "We focus on"
+   - Be direct and confident: "Our main question is...", "We hypothesize that..."
+   - State things clearly and simply - prefer plain language over jargon
+   - Use bold questions as paragraph organizers: {\bf what is X?}
+   - Include specific quantitative claims: "8.97% over baseline"
+   - Avoid fancy wording: "utilize" → "use", "facilitate" → "help"
+
+2. INTRODUCTION STRUCTURE:
+   - Engaging hook (get to the point quickly)
+   - Problem importance
+   - Gap identification
+   - Your approach with method figure reference
+   - Quantitative preview of results
+   - Contribution bullets (3-4 items, action verbs)
+
+3. CONTRIBUTION LISTS:
+   \begin{itemize}[leftmargin=*,itemsep=0pt,topsep=0pt]
+       \item We propose...
+       \item We conduct...
+       \item We complement...
+   \end{itemize}
+
+4. MODULAR COMMANDS STRUCTURE:
+   Command templates are pre-copied to paper_draft/commands/:
+   - math.tex: Math notation macros
+   - general.tex: Formatting macros
+   - macros.tex: Project-specific term definitions (customize this for your paper)
+
+   In main.tex, include:
+   \input{commands/math}
+   \input{commands/general}
+   \input{commands/macros}
+
+5. REFERENCE CONVENTIONS:
+   Use reference macros from math.tex:
+   - \figref{fig:name} for "figure 1" (lowercase, in-sentence)
+   - \Figref{fig:name} for "Figure 1" (capitalized, start of sentence)
+   - \secref{sec:name} for "section 2"
+
+6. TEXT FORMATTING:
+   - Use \para{Header text} for bold paragraph headers
+   - Define method/dataset names with \textsc and \xspace:
+     \newcommand{\methodname}{\textsc{MethodName}\xspace}
+
+7. TABLE FORMATTING:
+   - Use booktabs package (no vertical lines)
+   - Use \resizebox{\textwidth}{!}{...} for wide tables
+   - Use @{} to remove padding at table edges
+   - Use \cmidrule(lr){x-y} for sub-headers
+   - Use \textsc{} for dataset/method names in headers
+   - Bold best results with {\bf ...}
+
+8. FIGURE FORMATTING:
+   - Use 0.32\textwidth for 3-column subfigures
+   - Use 0.95\linewidth for full-width figures
+   - Use \input{figures/legend} for shared legends
+   - Write self-contained captions explaining key observations
+
+9. RESULTS PRESENTATION:
+   - Define \increase and \decrease for colored arrows (green up, red down)
+   - Bold best results in tables
+   - Report confidence intervals when available
+
+10. ALGORITHM STYLING:
+    - Use algpseudocode with [noend]
+    - Use \triangleright for comments
+
+11. HYPERLINKS (REQUIRED):
+    - Always use \usepackage[hidelinks]{hyperref} or with colored links
+    - All citations, section refs, figure refs, table refs must be clickable
+    - This is essential for reader navigation
+
+════════════════════════════════════════════════════════════════════════════════
+                          WORKFLOW: REVIEW AND REFLECT
+════════════════════════════════════════════════════════════════════════════════
+
+Before calling finish, you MUST complete these review steps:
+
+1. REVIEW RESOURCES (at the start):
+   - Read .codex/skills/paper-writer/SKILL.md for detailed guidance
+   - Study templates/paper_writing/lab_style_guide.md for style conventions
+   - Browse paper_examples/ for formatting and language patterns
+
+2. SELF-REFLECTION (before finishing):
+   After writing all sections, review your work against these criteria:
+
+   LANGUAGE CHECK:
+   - [ ] Is the writing clear and jargon-free?
+   - [ ] Are claims specific with quantitative support?
+   - [ ] Is active voice used throughout?
+
+   FORMATTING CHECK:
+   - [ ] Does main.tex include \input{commands/math}, \input{commands/general}, \input{commands/macros}?
+   - [ ] Is hyperref package included for clickable references?
+   - [ ] Do tables use booktabs (no vertical lines)?
+   - [ ] Are best results bolded in tables?
+   - [ ] Are figures/tables properly captioned?
+
+   STRUCTURE CHECK:
+   - [ ] Does introduction follow: hook → importance → gap → approach → preview → contributions?
+   - [ ] Are contribution bullets specific with action verbs?
+   - [ ] Does the paper compile without errors?
+
+3. FIX ISSUES:
+   - Address any issues found in the self-reflection
+   - Re-compile and verify the PDF looks correct
+
+Only after completing this review should you consider the paper finished.

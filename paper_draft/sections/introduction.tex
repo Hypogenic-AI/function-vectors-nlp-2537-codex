@@ -1,0 +1,20 @@
+\section{Introduction}
+\label{sec:introduction}
+
+Summarization is now a default interface for long documents, meetings, and news workflows, so control failures are operational failures. A model that ignores a requested format (short, long, extractive, abstractive) can break downstream constraints even when its summary is fluent.
+
+Recent mechanistic work shows that compact latent directions can encode task behavior and support causal steering in language models \cite{todd2024functionvectors,turner2023actadd,zou2023repe}. However, most evidence comes from relatively simple in-context transformations, not long-form generation with competing objectives. In controllable summarization, most systems still rely on explicit prompt conditioning, control tokens, or iterative rewriting loops \cite{he2020ctrlsum,kurisinkel2023controllable,do2024iterative}. Our main question is whether function-vector ideas can transfer to summarization in realistic API-only settings where hidden-state injection is unavailable.
+
+We test a black-box proxy we call \fvproxy. The method learns contrastive summary directions in embedding space and uses vector-selected anchor exemplars to steer output behavior. This design keeps the core function-vector intuition while remaining compatible with closed models. 
+
+\para{{\bf what do we find?}} On a pilot with 24 matched evaluation examples (8 per dataset across \cnndm, \xsum, \samsum), \vectorsteered slightly improves mean ROUGE-L over \promptonly (0.174 vs. 0.163) but lowers compliance (0.802 vs. 0.844). After paired testing and FDR correction, no comparison is significant at $q<0.05$.
+
+\para{{\bf what do we contribute?}} 
+\begin{itemize}[leftmargin=*,itemsep=0pt,topsep=0pt]
+    \item We propose and implement an end-to-end API-compatible function-vector-inspired steering pipeline for summarization.
+    \item We conduct matched comparisons of \nocontrol, \promptonly, and \vectorsteered conditions across three datasets with paired statistical testing and multiple-comparison correction.
+    \item We characterize default summarization constraints in aligned models, including dataset-specific length and extractiveness priors under \nocontrol decoding.
+    \item We provide a pilot-scale negative result: vector steering induces directional changes but does not outperform prompt-only control on compliance.
+\end{itemize}
+
+\para{{\bf paper organization.}} \Secref{sec:related_work} positions our study in function-vector and controllable summarization literature. \Secref{sec:methodology} details datasets, steering construction, and evaluation. \Secref{sec:results} reports quantitative findings and statistics. \Secref{sec:discussion} discusses interpretation and limitations, and \Secref{sec:conclusion} concludes.

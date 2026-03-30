@@ -1,0 +1,27 @@
+{
+  "success": true,
+  "stages": {
+    "resource_finder": {
+      "success": true,
+      "completion_marker": "/workspaces/function-vectors-nlp-2537-codex/.resource_finder_complete",
+      "outputs": {
+        "literature_review": "/workspaces/function-vectors-nlp-2537-codex/literature_review.md",
+        "resources_catalog": "/workspaces/function-vectors-nlp-2537-codex/resources.md",
+        "papers_dir": "/workspaces/function-vectors-nlp-2537-codex/papers",
+        "datasets_dir": "/workspaces/function-vectors-nlp-2537-codex/datasets",
+        "code_dir": "/workspaces/function-vectors-nlp-2537-codex/code"
+      },
+      "log_file": "/workspaces/function-vectors-nlp-2537-codex/logs/resource_finder_codex.log",
+      "transcript_file": "/workspaces/function-vectors-nlp-2537-codex/logs/resource_finder_codex_transcript.jsonl",
+      "elapsed_time": 576.7863185405731
+    },
+    "experiment_runner": {
+      "success": true,
+      "return_code": 0,
+      "elapsed_time": 1152.1363277435303,
+      "log_file": "/workspaces/function-vectors-nlp-2537-codex/logs/execution_codex.log",
+      "transcript_file": "/workspaces/function-vectors-nlp-2537-codex/logs/execution_codex_transcript.jsonl"
+    }
+  },
+  "work_dir": "/workspaces/function-vectors-nlp-2537-codex"
+}

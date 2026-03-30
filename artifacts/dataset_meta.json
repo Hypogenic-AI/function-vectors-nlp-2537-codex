@@ -1,0 +1,41 @@
+{
+  "cnn_dailymail_3_0_0": {
+    "path": "datasets/cnn_dailymail_3_0_0",
+    "splits": {
+      "train": 2000,
+      "validation": 500,
+      "test": 500
+    },
+    "features": [
+      "article",
+      "highlights",
+      "id"
+    ]
+  },
+  "xsum": {
+    "path": "datasets/xsum",
+    "splits": {
+      "train": 2000,
+      "validation": 500,
+      "test": 500
+    },
+    "features": [
+      "document",
+      "summary",
+      "id"
+    ]
+  },
+  "samsum": {
+    "path": "datasets/samsum",
+    "splits": {
+      "train": 14731,
+      "validation": 818,
+      "test": 819
+    },
+    "features": [
+      "id",
+      "dialogue",
+      "summary"
+    ]
+  }
+}

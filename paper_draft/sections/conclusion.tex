@@ -1,0 +1,8 @@
+\section{Conclusion}
+\label{sec:conclusion}
+
+We presented \fvproxy, a function-vector-inspired black-box method for controllable summarization with API-only LLMs. Across \cnndm, \xsum, and \samsum, the method produced directional behavior shifts and a small ROUGE-L gain over prompt-only control, but it did not improve compliance and no pairwise advantage survived FDR correction.
+
+The key takeaway is practical and mechanistic: prompt-only control is still the better default for strict constraint satisfaction in this setup, while vector-derived directions are currently more useful for probing latent summarization priors than for replacing explicit control prompts.
+
+Future work should scale evaluation to $\geq$100 examples per target with multi-seed runs, compare against true activation injection on open-weight models, and optimize exemplar selection directly for compliance to reduce quality-control trade-offs.

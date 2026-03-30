@@ -1,0 +1,835 @@
+[
+  {
+    "paperId": "8e8c23e6733831aaa1b54a056f1c82a868693add",
+    "externalIds": {
+      "DBLP": "journals/corr/abs-2506-10807",
+      "ArXiv": "2506.10807",
+      "DOI": "10.48550/arXiv.2506.10807",
+      "CorpusId": 279318786
+    },
+    "url": "https://www.semanticscholar.org/paper/8e8c23e6733831aaa1b54a056f1c82a868693add",
+    "title": "Prompts to Summaries: Zero-Shot Language-Guided Video Summarization",
+    "venue": "arXiv.org",
+    "year": 2025,
+    "citationCount": 3,
+    "openAccessPdf": {
+      "url": "",
+      "status": null,
+      "license": null,
+      "disclaimer": "Notice: Paper or abstract available at https://arxiv.org/abs/2506.10807, which is subject to the license by the author or copyright owner provided with this content. Please go to the source to verify the license and copyright information for your use."
+    },
+    "authors": [
+      {
+        "authorId": "151479196",
+        "name": "Mario Barbara"
+      },
+      {
+        "authorId": "2261733618",
+        "name": "Alaa Maalouf"
+      }
+    ],
+    "abstract": "The explosive growth of video data intensified the need for flexible user-controllable summarization tools that operate without training data. Existing methods either rely on domain-specific datasets, limiting generalization, or cannot incorporate user intent expressed in natural language. We introduce Prompts-to-Summaries: the first zero-shot, text-queryable video-summarizer that converts off-the-shelf video-language models (VidLMs) captions into user-guided skims via large-language-models (LLMs) judging, without the use of training data, beating unsupervised and matching supervised methods. Our pipeline (i) segments video into scenes, (ii) produces scene descriptions with a memory-efficient batch prompting scheme that scales to hours on a single GPU, (iii) scores scene importance with an LLM via tailored prompts, and (iv) propagates scores to frames using new consistency (temporal coherence) and uniqueness (novelty) metrics for fine-grained frame importance. On SumMe and TVSum, our approach surpasses all prior data-hungry unsupervised methods and performs competitively on the Query-Focused Video Summarization benchmark, where the competing methods require supervised frame-level importance. We release VidSum-Reason, a query-driven dataset featuring long-tailed concepts and multi-step reasoning, where our framework serves as the first challenging baseline. Overall, we demonstrate that pretrained multi-modal models, when orchestrated with principled prompting and score propagation, provide a powerful foundation for universal, text-queryable video summarization."
+  },
+  {
+    "paperId": "7cd474f072080dd2043e6404a9919e562126d221",
+    "externalIds": {
+      "ArXiv": "2506.02921",
+      "DBLP": "journals/corr/abs-2506-02921",
+      "DOI": "10.48550/arXiv.2506.02921",
+      "CorpusId": 279119178
+    },
+    "url": "https://www.semanticscholar.org/paper/7cd474f072080dd2043e6404a9919e562126d221",
+    "title": "A Controllable Examination for Long-Context Language Models",
+    "venue": "arXiv.org",
+    "year": 2025,
+    "citationCount": 2,
+    "openAccessPdf": {
+      "url": "",
+      "status": null,
+      "license": null,
+      "disclaimer": "Notice: Paper or abstract available at https://arxiv.org/abs/2506.02921, which is subject to the license by the author or copyright owner provided with this content. Please go to the source to verify the license and copyright information for your use."
+    },
+    "authors": [
+      {
+        "authorId": "2290026714",
+        "name": "Yijun Yang"
+      },
+      {
+        "authorId": "2259588806",
+        "name": "Zeyu Huang"
+      },
+      {
+        "authorId": "2279840735",
+        "name": "Wenhao Zhu"
+      },
+      {
+        "authorId": "2258961204",
+        "name": "Zihan Qiu"
+      },
+      {
+        "authorId": "2279544481",
+        "name": "Fei Yuan"
+      },
+      {
+        "authorId": "2274201583",
+        "name": "Jeff Z. Pan"
+      },
+      {
+        "authorId": "2315980300",
+        "name": "Ivan Titov"
+      }
+    ],
+    "abstract": "Existing frameworks for evaluating long-context language models (LCLM) can be broadly categorized into real-world applications (e.g, document summarization) and synthetic tasks (e.g, needle-in-a-haystack). Despite their utility, both approaches are accompanied by certain intrinsic limitations. Real-world tasks often involve complexity that makes interpretation challenging and suffer from data contamination, whereas synthetic tasks frequently lack meaningful coherence between the target information (needle) and its surrounding context (haystack), undermining their validity as proxies for realistic applications. In response to these challenges, we posit that an ideal long-context evaluation framework should be characterized by three essential features: 1) seamless context 2) controllable setting and 3) sound evaluation. This study introduces $\\textbf{LongBioBench}$, a benchmark that utilizes artificially generated biographies as a controlled environment for assessing LCLMs across dimensions of understanding, reasoning, and trustworthiness. Our experimental evaluation, which includes 18 LCLMs in total, demonstrates that most models still exhibit deficiencies in semantic understanding and elementary reasoning over retrieved results and are less trustworthy as context length increases. Our further analysis indicates some design choices employed by existing synthetic benchmarks, such as contextual non-coherence, numerical needles, and the absence of distractors, rendering them vulnerable to test the model's long-context capabilities. To sum up, compared to previous synthetic benchmarks, LongBioBench achieves a better trade-off between mirroring authentic language tasks and maintaining controllability, and is highly interpretable and configurable."
+  },
+  {
+    "paperId": "9af270f61fcf8cc2474bddcd1d02a38ddda96c2b",
+    "externalIds": {
+      "DBLP": "journals/corr/abs-2512-03340",
+      "ArXiv": "2512.03340",
+      "DOI": "10.48550/arXiv.2512.03340",
+      "CorpusId": 283466748
+    },
+    "url": "https://www.semanticscholar.org/paper/9af270f61fcf8cc2474bddcd1d02a38ddda96c2b",
+    "title": "PERCS: Persona-Guided Controllable Biomedical Summarization Dataset",
+    "venue": "arXiv.org",
+    "year": 2025,
+    "citationCount": 1,
+    "openAccessPdf": {
+      "url": "",
+      "status": null,
+      "license": null,
+      "disclaimer": "Notice: Paper or abstract available at https://arxiv.org/abs/2512.03340, which is subject to the license by the author or copyright owner provided with this content. Please go to the source to verify the license and copyright information for your use."
+    },
+    "authors": [
+      {
+        "authorId": "2202586753",
+        "name": "R. Salvi"
+      },
+      {
+        "authorId": "2409930999",
+        "name": "Chirag Chawla"
+      },
+      {
+        "authorId": "2365745924",
+        "name": "Dhruv Jain"
+      },
+      {
+        "authorId": "2365665141",
+        "name": "Swapnil Panigrahi"
+      },
+      {
+        "authorId": "2291944447",
+        "name": "Md. Shad Akhtar"
+      },
+      {
+        "authorId": "2331764311",
+        "name": "S. Yadav"
+      }
+    ],
+    "abstract": "Automatic medical text simplification plays a key role in improving health literacy by making complex biomedical research accessible to diverse readers. However, most existing resources assume a single generic audience, overlooking the wide variation in medical literacy and information needs across user groups. To address this limitation, we introduce PERCS (Persona-guided Controllable Summarization), a dataset of biomedical abstracts paired with summaries tailored to four personas: Laypersons, Premedical Students, Non-medical Researchers, and Medical Experts. These personas represent different levels of medical literacy and information needs, emphasizing the need for targeted, audience-specific summarization. Each summary in PERCS was reviewed by physicians for factual accuracy and persona alignment using a detailed error taxonomy. Technical validation shows clear differences in readability, vocabulary, and content depth across personas. Along with describing the dataset, we benchmark four large language models on PERCS using automatic evaluation metrics that assess comprehensiveness, readability, and faithfulness, establishing baseline results for future research. The dataset, annotation guidelines, and evaluation materials are publicly available to support research on persona-specific communication and controllable biomedical summarization."
+  },
+  {
+    "paperId": "2ba674a96d1f7054f44e14dd95781924a805c7c6",
+    "externalIds": {
+      "DOI": "10.1017/nlp.2025.10009",
+      "CorpusId": 280936985
+    },
+    "url": "https://www.semanticscholar.org/paper/2ba674a96d1f7054f44e14dd95781924a805c7c6",
+    "title": "Controllable abstractive summarization with arbitrary textual context",
+    "venue": "Natural Language Processing",
+    "year": 2025,
+    "citationCount": 0,
+    "openAccessPdf": {
+      "url": "",
+      "status": null,
+      "license": null,
+      "disclaimer": "Notice: Paper or abstract available at https://api.unpaywall.org/v2/10.1017/nlp.2025.10009?email=<INSERT_YOUR_EMAIL> or https://doi.org/10.1017/nlp.2025.10009, which is subject to the license by the author or copyright owner provided with this content. Please go to the source to verify the license and copyright information for your use."
+    },
+    "authors": [
+      {
+        "authorId": "2081604938",
+        "name": "Tatiana Passali"
+      },
+      {
+        "authorId": "2502501",
+        "name": "Grigorios Tsoumakas"
+      }
+    ],
+    "abstract": "\n Controllable summarization models are typically limited only to a short text, such as a topic mention, a keyword, or an entity, to control the output summary. At the same time, existing models for controllable summarization are prone to generate artificial content, resulting in unreliable summaries. In this work, we propose a method for controllable abstractive summarization that can exploit arbitrary textual context from a short text to a collection of documents to direct the focus of the generated summary. The proposed method incorporates a sentence BERT model to extract an embedding-based representation of the given context, which is then used to tag the most representative words of the input document towards this context. In addition, we propose an unsupervised metric to evaluate the faithfulness of the topic-oriented sentences of the generated summaries with respect to the input document. Experimental results under different zero-shot setups demonstrate that the proposed method surpasses both state-of-the-art large language models (LLMs) and controllable summarization methods. The generated summaries are both reliable and relevant with respect to the input document."
+  },
+  {
+    "paperId": "7a9babe23220237e889e46684ad5235a3797e2fa",
+    "externalIds": {
+      "DBLP": "journals/corr/abs-2501-00233",
+      "ArXiv": "2501.00233",
+      "DOI": "10.48550/arXiv.2501.00233",
+      "CorpusId": 275212507
+    },
+    "url": "https://www.semanticscholar.org/paper/7a9babe23220237e889e46684ad5235a3797e2fa",
+    "title": "Zero-Shot Strategies for Length-Controllable Summarization",
+    "venue": "North American Chapter of the Association for Computational Linguistics",
+    "year": 2024,
+    "citationCount": 10,
+    "openAccessPdf": {
+      "url": "",
+      "status": null,
+      "license": null,
+      "disclaimer": "Notice: Paper or abstract available at https://arxiv.org/abs/2501.00233, which is subject to the license by the author or copyright owner provided with this content. Please go to the source to verify the license and copyright information for your use."
+    },
+    "authors": [
+      {
+        "authorId": "2083829072",
+        "name": "Fabian Retkowski"
+      },
+      {
+        "authorId": "2278793952",
+        "name": "Alexander Waibel"
+      }
+    ],
+    "abstract": "Large language models (LLMs) struggle with precise length control, particularly in zero-shot settings. We conduct a comprehensive study evaluating LLMs' length control capabilities across multiple measures and propose practical methods to improve controllability. Our experiments with LLaMA 3 reveal stark differences in length adherence across measures and highlight inherent biases of the model. To address these challenges, we introduce a set of methods: length approximation, target adjustment, sample filtering, and automated revisions. By combining these methods, we demonstrate substantial improvements in length compliance while maintaining or enhancing summary quality, providing highly effective zero-shot strategies for precise length control without the need for model fine-tuning or architectural changes. With our work, we not only advance our understanding of LLM behavior in controlled text generation but also pave the way for more reliable and adaptable summarization systems in real-world applications."
+  },
+  {
+    "paperId": "5df18deac55a1ce90a58b0401034d47594faa078",
+    "externalIds": {
+      "ArXiv": "2403.13780",
+      "DBLP": "journals/corr/abs-2403-13780",
+      "DOI": "10.48550/arXiv.2403.13780",
+      "CorpusId": 268537047
+    },
+    "url": "https://www.semanticscholar.org/paper/5df18deac55a1ce90a58b0401034d47594faa078",
+    "title": "Information-Theoretic Distillation for Reference-less Summarization",
+    "venue": "arXiv.org",
+    "year": 2024,
+    "citationCount": 9,
+    "openAccessPdf": {
+      "url": "",
+      "status": null,
+      "license": null,
+      "disclaimer": "Notice: Paper or abstract available at https://arxiv.org/abs/2403.13780, which is subject to the license by the author or copyright owner provided with this content. Please go to the source to verify the license and copyright information for your use."
+    },
+    "authors": [
+      {
+        "authorId": "2266707583",
+        "name": "Jaehun Jung"
+      },
+      {
+        "authorId": "50085131",
+        "name": "Ximing Lu"
+      },
+      {
+        "authorId": "2112504145",
+        "name": "Liwei Jiang"
+      },
+      {
+        "authorId": "2223951216",
+        "name": "Faeze Brahman"
+      },
+      {
+        "authorId": "119659229",
+        "name": "Peter West"
+      },
+      {
+        "authorId": "2263759359",
+        "name": "Pang Wei Koh"
+      },
+      {
+        "authorId": "2257385142",
+        "name": "Yejin Choi"
+      }
+    ],
+    "abstract": "The current winning recipe for automatic summarization is using proprietary large-scale language models (LLMs) such as ChatGPT as is, or imitation learning from them as teacher models. While increasingly ubiquitous dependence on such large-scale language models is convenient, there remains an important question of whether small-scale models could have achieved competitive results, if we were to seek an alternative learning method -- that allows for a more cost-efficient, controllable, yet powerful summarizer. We present InfoSumm, a novel framework to distill a powerful summarizer based on the information-theoretic objective for summarization, without relying on either the LLM's capability or human-written references. To achieve this, we first propose a novel formulation of the desiderata of summarization (saliency, faithfulness and brevity) through the lens of mutual information between the original document and the summary. Based on this formulation, we start off from Pythia-2.8B as the teacher model, which is not yet capable of summarization, then self-train the model to optimize for the information-centric measures of ideal summaries. Distilling from the improved teacher, we arrive at a compact but powerful summarizer with only 568M parameters that performs competitively against ChatGPT, without ever relying on ChatGPT's capabilities. Extensive analysis demonstrates that our approach outperforms in-domain supervised models in human evaluation, let alone state-of-the-art unsupervised methods, and wins over ChatGPT in controllable summarization."
+  },
+  {
+    "paperId": "fe1a59c047b9f93c34055c51466b15bf0da514ba",
+    "externalIds": {
+      "DBLP": "conf/nips/Zhang0HLGR24",
+      "ArXiv": "2410.03905",
+      "DOI": "10.48550/arXiv.2410.03905",
+      "CorpusId": 273185949
+    },
+    "url": "https://www.semanticscholar.org/paper/fe1a59c047b9f93c34055c51466b15bf0da514ba",
+    "title": "PersonalSum: A User-Subjective Guided Personalized Summarization Dataset for Large Language Models",
+    "venue": "Neural Information Processing Systems",
+    "year": 2024,
+    "citationCount": 5,
+    "openAccessPdf": {
+      "url": "",
+      "status": null,
+      "license": null,
+      "disclaimer": "Notice: Paper or abstract available at https://arxiv.org/abs/2410.03905, which is subject to the license by the author or copyright owner provided with this content. Please go to the source to verify the license and copyright information for your use."
+    },
+    "authors": [
+      {
+        "authorId": "7559523",
+        "name": "Lemei Zhang"
+      },
+      {
+        "authorId": "2155812927",
+        "name": "Peng Liu"
+      },
+      {
+        "authorId": "2324783277",
+        "name": "Marcus Tiedemann Oekland Henriksboe"
+      },
+      {
+        "authorId": "2269472249",
+        "name": "Even W. Lauvrak"
+      },
+      {
+        "authorId": "1755274",
+        "name": "J. Gulla"
+      },
+      {
+        "authorId": "1808315",
+        "name": "H. Ramampiaro"
+      }
+    ],
+    "abstract": "With the rapid advancement of Natural Language Processing in recent years, numerous studies have shown that generic summaries generated by Large Language Models (LLMs) can sometimes surpass those annotated by experts, such as journalists, according to human evaluations. However, there is limited research on whether these generic summaries meet the individual needs of ordinary people. The biggest obstacle is the lack of human-annotated datasets from the general public. Existing work on personalized summarization often relies on pseudo datasets created from generic summarization datasets or controllable tasks that focus on specific named entities or other aspects, such as the length and specificity of generated summaries, collected from hypothetical tasks without the annotators' initiative. To bridge this gap, we propose a high-quality, personalized, manually annotated abstractive summarization dataset called PersonalSum. This dataset is the first to investigate whether the focus of public readers differs from the generic summaries generated by LLMs. It includes user profiles, personalized summaries accompanied by source sentences from given articles, and machine-generated generic summaries along with their sources. We investigate several personal signals - entities/topics, plot, and structure of articles - that may affect the generation of personalized summaries using LLMs in a few-shot in-context learning scenario. Our preliminary results and analysis indicate that entities/topics are merely one of the key factors that impact the diverse preferences of users, and personalized summarization remains a significant challenge for existing LLMs."
+  },
+  {
+    "paperId": "ae805aad487c2eafb32fad089f85d97b0fbda1b2",
+    "externalIds": {
+      "DBLP": "journals/corr/abs-2410-18624",
+      "ArXiv": "2410.18624",
+      "DOI": "10.1109/FLLM63129.2024.10852422",
+      "CorpusId": 273549679
+    },
+    "url": "https://www.semanticscholar.org/paper/ae805aad487c2eafb32fad089f85d97b0fbda1b2",
+    "title": "Prompting and Fine-Tuning of Small LLMs for Length-Controllable Telephone Call Summarization",
+    "venue": "2024 2nd International Conference on Foundation and Large Language Models (FLLM)",
+    "year": 2024,
+    "citationCount": 5,
+    "openAccessPdf": {
+      "url": "http://arxiv.org/pdf/2410.18624",
+      "status": "GREEN",
+      "license": null,
+      "disclaimer": "Notice: Paper or abstract available at https://arxiv.org/abs/2410.18624, which is subject to the license by the author or copyright owner provided with this content. Please go to the source to verify the license and copyright information for your use."
+    },
+    "authors": [
+      {
+        "authorId": "17687726",
+        "name": "David Thulke"
+      },
+      {
+        "authorId": "66122912",
+        "name": "Yingbo Gao"
+      },
+      {
+        "authorId": "118790146",
+        "name": "Rricha Jalota"
+      },
+      {
+        "authorId": "32703822",
+        "name": "Christian Dugast"
+      },
+      {
+        "authorId": "2327335262",
+        "name": "Hermann Ney"
+      }
+    ],
+    "abstract": "This paper explores the rapid development of a telephone call summarization system utilizing large language models (LLMs). Our approach involves initial experiments with prompting existing LLMs to generate summaries of telephone conversations, followed by the creation of a tailored synthetic training dataset utilizing stronger frontier models. We place special focus on the diversity of the generated data and on the ability to control the length of the generated summaries to meet various use-case specific requirements. The effectiveness of our method is evaluated using two state-of-the-art LLM-as-a-judge-based evaluation techniques to ensure the quality and relevance of the summaries. Our results show that fine-tuned Llama-2-7B-based summarization model performs on-par with GPT-4 in terms of factual accuracy, completeness and conciseness. Our findings demonstrate the potential for quickly bootstrapping a practical and efficient call summarization system."
+  },
+  {
+    "paperId": "fd345f081a344867b0d772fb497b31146a94d04f",
+    "externalIds": {
+      "ArXiv": "2406.10370",
+      "CorpusId": 270559834
+    },
+    "url": "https://www.semanticscholar.org/paper/fd345f081a344867b0d772fb497b31146a94d04f",
+    "title": "Papers-to-Posts: Supporting Detailed Long-Document Summarization with an Interactive LLM-Powered Source Outline",
+    "venue": "",
+    "year": 2024,
+    "citationCount": 3,
+    "openAccessPdf": {
+      "url": "",
+      "status": null,
+      "license": null,
+      "disclaimer": "Notice: Paper or abstract available at https://arxiv.org/abs/2406.10370, which is subject to the license by the author or copyright owner provided with this content. Please go to the source to verify the license and copyright information for your use."
+    },
+    "authors": [
+      {
+        "authorId": "40961666",
+        "name": "Marissa Radensky"
+      },
+      {
+        "authorId": "1780531",
+        "name": "Daniel S. Weld"
+      },
+      {
+        "authorId": "2269861388",
+        "name": "J. Chang"
+      },
+      {
+        "authorId": "3061428",
+        "name": "Pao Siangliulue"
+      },
+      {
+        "authorId": "2699105",
+        "name": "Jonathan Bragg"
+      }
+    ],
+    "abstract": "Compressing long and technical documents (e.g.,>10 pages) into shorter-form articles (e.g.,<2 pages) is critical for communicating information to different audiences, for example, blog posts of scientific research paper or legal briefs of dense court proceedings. While large language models (LLMs) are powerful tools for condensing large amounts of text, current interfaces to these models lack support for understanding and controlling what content is included in a detailed summarizing article. Such capability is especially important for detail- and technical-oriented domains, in which tactical selection and coherent synthesis of key details is critical for effective communication to the target audience. For this, we present interactive reverse source outlines, a novel mechanism for controllable long-form summarization featuring outline bullet points with automatic point selections that the user can iteratively adjust to obtain an article with the desired content coverage. We implement this mechanism in Papers-to-Posts, a new LLM-powered system for authoring research-paper blog posts. Through a within-subjects lab study (n=20) and a between-subjects deployment study (n=37 blog posts, 26 participants), we compare Papers-to-Posts to a strong baseline tool that provides an LLM-generated draft and access to free-form prompting. Under time constraints, Papers-to-Posts significantly increases writer satisfaction with blog post quality, particularly with respect to content coverage. Furthermore, quantitative results showed an increase in editing power (change in text for an amount of time or writing actions) while using Papers-to-Posts, and qualitative results showed that participants found incorporating key research-paper insights in their blog posts easier while using Papers-to-Posts."
+  },
+  {
+    "paperId": "27285b3760be8f0473245c13b97988265cd0467b",
+    "externalIds": {
+      "DBLP": "journals/corr/abs-2402-15162",
+      "ArXiv": "2402.15162",
+      "ACL": "2024.eacl-long.55",
+      "DOI": "10.48550/arXiv.2402.15162",
+      "CorpusId": 267897653
+    },
+    "url": "https://www.semanticscholar.org/paper/27285b3760be8f0473245c13b97988265cd0467b",
+    "title": "Entity-level Factual Adaptiveness of Fine-tuning based Abstractive Summarization Models",
+    "venue": "Conference of the European Chapter of the Association for Computational Linguistics",
+    "year": 2024,
+    "citationCount": 2,
+    "openAccessPdf": {
+      "url": "",
+      "status": null,
+      "license": null,
+      "disclaimer": "Notice: Paper or abstract available at https://arxiv.org/abs/2402.15162, which is subject to the license by the author or copyright owner provided with this content. Please go to the source to verify the license and copyright information for your use."
+    },
+    "authors": [
+      {
+        "authorId": "10788591",
+        "name": "Jongyoon Song"
+      },
+      {
+        "authorId": "2266467701",
+        "name": "Nohil Park"
+      },
+      {
+        "authorId": "2223162988",
+        "name": "Bongkyu Hwang"
+      },
+      {
+        "authorId": "2146857662",
+        "name": "Jaewoong Yun"
+      },
+      {
+        "authorId": "2046999993",
+        "name": "Seongho Joe"
+      },
+      {
+        "authorId": "2163133",
+        "name": "Youngjune Gwon"
+      },
+      {
+        "authorId": "2266420387",
+        "name": "Sungroh Yoon"
+      }
+    ],
+    "abstract": "Abstractive summarization models often generate factually inconsistent content particularly when the parametric knowledge of the model conflicts with the knowledge in the input document. In this paper, we analyze the robustness of fine-tuning based summarization models to the knowledge conflict, which we call factual adaptiveness. We utilize pre-trained language models to construct evaluation sets and find that factual adaptiveness is not strongly correlated with factual consistency on original datasets. Furthermore, we introduce a controllable counterfactual data augmentation method where the degree of knowledge conflict within the augmented data can be adjustable. Our experimental results on two pre-trained language models (PEGASUS and BART) and two fine-tuning datasets (XSum and CNN/DailyMail) demonstrate that our method enhances factual adaptiveness while achieving factual consistency on original datasets on par with the contrastive learning baseline."
+  },
+  {
+    "paperId": "08bc2e1a461189cfbd6ce3a66f2df1abce1aad37",
+    "externalIds": {
+      "ArXiv": "2411.12460",
+      "DOI": "10.18653/v1/2026.findings-eacl.26",
+      "CorpusId": 274141569
+    },
+    "url": "https://www.semanticscholar.org/paper/08bc2e1a461189cfbd6ce3a66f2df1abce1aad37",
+    "title": "Exploring Iterative Controllable Summarization with Large Language Models",
+    "venue": "Conference of the European Chapter of the Association for Computational Linguistics",
+    "year": 2024,
+    "citationCount": 0,
+    "openAccessPdf": {
+      "url": "",
+      "status": null,
+      "license": null,
+      "disclaimer": "Notice: Paper or abstract available at https://arxiv.org/abs/2411.12460, which is subject to the license by the author or copyright owner provided with this content. Please go to the source to verify the license and copyright information for your use."
+    },
+    "authors": [
+      {
+        "authorId": "2304434369",
+        "name": "Sangwon Ryu"
+      },
+      {
+        "authorId": "2174065347",
+        "name": "Heejin Do"
+      },
+      {
+        "authorId": "2320842744",
+        "name": "Daehee Kim"
+      },
+      {
+        "authorId": "2269738762",
+        "name": "Yunsu Kim"
+      },
+      {
+        "authorId": "2269708050",
+        "name": "Gary Geunbae Lee"
+      },
+      {
+        "authorId": "2525635",
+        "name": "Jungseul Ok"
+      }
+    ],
+    "abstract": "Large language models (LLMs) have demonstrated remarkable performance in abstractive summarization tasks. However, their ability to precisely control summary attributes (e.g., length or topic) remains underexplored, limiting their adaptability to specific user preferences. In this paper, we systematically explore the controllability of LLMs. To this end, we revisit summary attribute measurements and introduce iterative evaluation metrics, failure rate and average iteration count to precisely evaluate controllability of LLMs, rather than merely assessing errors. Our findings show that LLMs struggle more with numerical attributes than with linguistic attributes. To address this challenge, we propose a guide-to-explain framework (GTE) for controllable summarization. Our GTE framework enables the model to identify misaligned attributes in the initial draft and guides it in self-explaining errors in the previous output. By allowing the model to reflect on its misalignment, GTE generates well-adjusted summaries that satisfy the desired attributes with robust effectiveness, requiring surprisingly fewer iterations than other iterative approaches."
+  },
+  {
+    "paperId": "f495d2741f804cb37a6afc3c039f1d3964b964a8",
+    "externalIds": {
+      "ArXiv": "2311.09184",
+      "DBLP": "conf/naacl/LiuFCZHJLRWC24",
+      "DOI": "10.48550/arXiv.2311.09184",
+      "CorpusId": 265212661
+    },
+    "url": "https://www.semanticscholar.org/paper/f495d2741f804cb37a6afc3c039f1d3964b964a8",
+    "title": "Benchmarking Generation and Evaluation Capabilities of Large Language Models for Instruction Controllable Summarization",
+    "venue": "NAACL-HLT",
+    "year": 2023,
+    "citationCount": 85,
+    "openAccessPdf": {
+      "url": "",
+      "status": null,
+      "license": null,
+      "disclaimer": "Notice: Paper or abstract available at https://arxiv.org/abs/2311.09184, which is subject to the license by the author or copyright owner provided with this content. Please go to the source to verify the license and copyright information for your use."
+    },
+    "authors": [
+      {
+        "authorId": "2108176413",
+        "name": "Yixin Liu"
+      },
+      {
+        "authorId": "22281632",
+        "name": "A. R. Fabbri"
+      },
+      {
+        "authorId": "2266802781",
+        "name": "Jiawen Chen"
+      },
+      {
+        "authorId": "46316984",
+        "name": "Yilun Zhao"
+      },
+      {
+        "authorId": "3226782",
+        "name": "Simeng Han"
+      },
+      {
+        "authorId": "2708940",
+        "name": "Shafiq R. Joty"
+      },
+      {
+        "authorId": "2282138571",
+        "name": "Pengfei Liu"
+      },
+      {
+        "authorId": "2250049814",
+        "name": "Dragomir R. Radev"
+      },
+      {
+        "authorId": "2267031643",
+        "name": "Chien-Sheng Wu"
+      },
+      {
+        "authorId": "2527954",
+        "name": "Arman Cohan"
+      }
+    ],
+    "abstract": "While large language models (LLMs) can already achieve strong performance on standard generic summarization benchmarks, their performance on more complex summarization task settings is less studied. Therefore, we benchmark LLMs on instruction controllable text summarization, where the model input consists of both a source article and a natural language requirement for desired summary characteristics. To this end, we curate an evaluation-only dataset for this task setting and conduct human evaluations of five LLM-based systems to assess their instruction-following capabilities in controllable summarization. We then benchmark LLM-based automatic evaluation for this task with 4 different evaluation protocols and 11 LLMs, resulting in 40 evaluation methods. Our study reveals that instruction controllable text summarization remains a challenging task for LLMs, since (1) all LLMs evaluated still make factual and other types of errors in their summaries; (2) no LLM-based evaluation methods can achieve a strong alignment with human annotators when judging the quality of candidate summaries; (3) different LLMs show large performance gaps in summary generation and evaluation capabilities. We make our collected benchmark InstruSum publicly available to facilitate future research in this direction."
+  },
+  {
+    "paperId": "c8948f4940a1aa355ff22ea8b1d1f5d3e5362164",
+    "externalIds": {
+      "DBLP": "conf/lgm3a/YongWZZWCLYHW23",
+      "DOI": "10.1145/3607827.3616841",
+      "CorpusId": 264492150
+    },
+    "url": "https://www.semanticscholar.org/paper/c8948f4940a1aa355ff22ea8b1d1f5d3e5362164",
+    "title": "CGSMP: Controllable Generative Summarization via Multimodal Prompt",
+    "venue": "LGM3A@MM",
+    "year": 2023,
+    "citationCount": 5,
+    "openAccessPdf": {
+      "url": "",
+      "status": null,
+      "license": null,
+      "disclaimer": "Notice: The following paper fields have been elided by the publisher: {'abstract'}. Paper or abstract available at https://api.unpaywall.org/v2/10.1145/3607827.3616841?email=<INSERT_YOUR_EMAIL> or https://doi.org/10.1145/3607827.3616841, which is subject to the license by the author or copyright owner provided with this content. Please go to the source to verify the license and copyright information for your use."
+    },
+    "authors": [
+      {
+        "authorId": "2375044800",
+        "name": "Qian Yong"
+      },
+      {
+        "authorId": "2233546929",
+        "name": "Jueqi Wei"
+      },
+      {
+        "authorId": "2238131977",
+        "name": "Yiren Zhang"
+      },
+      {
+        "authorId": "2158345669",
+        "name": "Xilun Zhang"
+      },
+      {
+        "authorId": "2287907584",
+        "name": "Chao Wei"
+      },
+      {
+        "authorId": "2298139150",
+        "name": "Simiao Chen"
+      },
+      {
+        "authorId": "2237625598",
+        "name": "Yunhe Li"
+      },
+      {
+        "authorId": "2315806075",
+        "name": "Cheng Ye"
+      },
+      {
+        "authorId": "2408295419",
+        "name": "Bing Huang"
+      },
+      {
+        "authorId": "2409508350",
+        "name": "Hao Wang"
+      }
+    ],
+    "abstract": null
+  },
+  {
+    "paperId": "43df08e7f4f23823d8b8048eeaedef469399411a",
+    "externalIds": {
+      "ACL": "2023.newsum-1.4",
+      "DOI": "10.18653/v1/2023.newsum-1.4",
+      "CorpusId": 265608122
+    },
+    "url": "https://www.semanticscholar.org/paper/43df08e7f4f23823d8b8048eeaedef469399411a",
+    "title": "Extract, Select and Rewrite: A Modular Sentence Summarization Method",
+    "venue": "NEWSUM",
+    "year": 2023,
+    "citationCount": 4,
+    "openAccessPdf": {
+      "url": "https://aclanthology.org/2023.newsum-1.4.pdf",
+      "status": "HYBRID",
+      "license": "CCBY",
+      "disclaimer": "Notice: Paper or abstract available at https://aclanthology.org/2023.newsum-1.4, which is subject to the license by the author or copyright owner provided with this content. Please go to the source to verify the license and copyright information for your use."
+    },
+    "authors": [
+      {
+        "authorId": "2054662161",
+        "name": "Shuo Guan"
+      },
+      {
+        "authorId": "2044959912",
+        "name": "Vishakh Padmakumar"
+      }
+    ],
+    "abstract": "A modular approach has the advantage of being compositional and controllable, comparing to most end-to-end models. In this paper we propose Extract-Select-Rewrite (ESR), a three-phase abstractive sentence summarization method. We decompose summarization into three stages: (i) knowledge extraction, where we extract relation triples from the text using off-the-shelf tools; (ii) content selection, where a subset of triples are selected; and (iii) rewriting, where the selected triple are realized into natural language. Our results demonstrates that ESR is competitive with the best end-to-end models while being more faithful. %than these baseline models. Being modular, ESR\u2019s modules can be trained on separate data which is beneficial in low-resource settings and enhancing the style controllability on text generation."
+  },
+  {
+    "paperId": "afe08274d56de65680bebcf9f094d85472e19c6b",
+    "externalIds": {
+      "DBLP": "journals/corr/abs-2310-03473",
+      "ArXiv": "2310.03473",
+      "DOI": "10.48550/arXiv.2310.03473",
+      "CorpusId": 263671806
+    },
+    "url": "https://www.semanticscholar.org/paper/afe08274d56de65680bebcf9f094d85472e19c6b",
+    "title": "Controllable Multi-document Summarization: Coverage & Coherence Intuitive Policy with Large Language Model Based Rewards",
+    "venue": "arXiv.org",
+    "year": 2023,
+    "citationCount": 1,
+    "openAccessPdf": {
+      "url": "https://arxiv.org/pdf/2310.03473",
+      "status": "CLOSED",
+      "license": null,
+      "disclaimer": "Notice: Paper or abstract available at https://arxiv.org/abs/2310.03473, which is subject to the license by the author or copyright owner provided with this content. Please go to the source to verify the license and copyright information for your use."
+    },
+    "authors": [
+      {
+        "authorId": "3456974",
+        "name": "Litton J. Kurisinkel"
+      },
+      {
+        "authorId": "2256942819",
+        "name": "Nancy F. Chen"
+      }
+    ],
+    "abstract": "Memory-efficient large language models are good at refining text input for better readability. However, controllability is a matter of concern when it comes to text generation tasks with long inputs, such as multi-document summarization. In this work, we investigate for a generic controllable approach for multi-document summarization that leverages the capabilities of LLMs to refine the text. In particular, we train a controllable content extraction scheme to extract the text that will be refined by an LLM. The scheme is designed with a novel coverage and coherence intuitive policy, which is duly rewarded by a passively trained LLM. Our approach yields competitive results in the evaluation using ROUGE metrics and outperforms potential baselines in coherence, as per human evaluation."
+  },
+  {
+    "paperId": "b718a7a545bab699efe1be3c3a545fce33e27782",
+    "externalIds": {
+      "ArXiv": "2205.06009",
+      "DBLP": "journals/corr/abs-2205-06009",
+      "ACL": "2022.naacl-main.199",
+      "DOI": "10.48550/arXiv.2205.06009",
+      "CorpusId": 248721759
+    },
+    "url": "https://www.semanticscholar.org/paper/b718a7a545bab699efe1be3c3a545fce33e27782",
+    "title": "Falsesum: Generating Document-level NLI Examples for Recognizing Factual Inconsistency in Summarization",
+    "venue": "North American Chapter of the Association for Computational Linguistics",
+    "year": 2022,
+    "citationCount": 49,
+    "openAccessPdf": {
+      "url": "http://arxiv.org/pdf/2205.06009",
+      "status": "GREEN",
+      "license": null,
+      "disclaimer": "Notice: Paper or abstract available at https://arxiv.org/abs/2205.06009, which is subject to the license by the author or copyright owner provided with this content. Please go to the source to verify the license and copyright information for your use."
+    },
+    "authors": [
+      {
+        "authorId": "9316362",
+        "name": "Prasetya Ajie Utama"
+      },
+      {
+        "authorId": "1734829562",
+        "name": "Joshua Bambrick"
+      },
+      {
+        "authorId": "2182290",
+        "name": "N. Moosavi"
+      },
+      {
+        "authorId": "1730400",
+        "name": "Iryna Gurevych"
+      }
+    ],
+    "abstract": "Neural abstractive summarization models are prone to generate summaries that are factually inconsistent with their source documents. Previous work has introduced the task of recognizing such factual inconsistency as a downstream application of natural language inference (NLI). However, state-of-the-art NLI models perform poorly in this context due to their inability to generalize to the target task. In this work, we show that NLI models can be effective for this task when the training data is augmented with high-quality task-oriented examples. We introduce Falsesum, a data generation pipeline leveraging a controllable text generation model to perturb human-annotated summaries, introducing varying types of factual inconsistencies. Unlike previously introduced document-level NLI datasets, our generated dataset contains examples that are diverse and inconsistent yet plausible. We show that models trained on a Falsesum-augmented NLI dataset improve the state-of-the-art performance across four benchmarks for detecting factual inconsistency in summarization."
+  },
+  {
+    "paperId": "8a9e7290d403dd2098e5ce80d6338ae03071cf85",
+    "externalIds": {
+      "DBLP": "conf/emnlp/LuoXA22",
+      "ArXiv": "2210.04705",
+      "DOI": "10.48550/arXiv.2210.04705",
+      "CorpusId": 252780390
+    },
+    "url": "https://www.semanticscholar.org/paper/8a9e7290d403dd2098e5ce80d6338ae03071cf85",
+    "title": "Readability Controllable Biomedical Document Summarization",
+    "venue": "Conference on Empirical Methods in Natural Language Processing",
+    "year": 2022,
+    "citationCount": 46,
+    "openAccessPdf": {
+      "url": "http://arxiv.org/pdf/2210.04705",
+      "status": "GREEN",
+      "license": null,
+      "disclaimer": "Notice: Paper or abstract available at https://arxiv.org/abs/2210.04705, which is subject to the license by the author or copyright owner provided with this content. Please go to the source to verify the license and copyright information for your use."
+    },
+    "authors": [
+      {
+        "authorId": "31689330",
+        "name": "Zheheng Luo"
+      },
+      {
+        "authorId": "145229872",
+        "name": "Qianqian Xie"
+      },
+      {
+        "authorId": "1881965",
+        "name": "S. Ananiadou"
+      }
+    ],
+    "abstract": "Different from general documents, it is recognised that the ease with which people can understand a biomedical text is eminently varied, owing to the highly technical nature of biomedical documents and the variance of readers' domain knowledge. However, existing biomedical document summarization systems have paid little attention to readability control, leaving users with summaries that are incompatible with their levels of expertise. In recognition of this urgent demand, we introduce a new task of readability controllable summarization for biomedical documents, which aims to recognise users' readability demands and generate summaries that better suit their needs: technical summaries for experts and plain language summaries (PLS) for laymen. To establish this task, we construct a corpus consisting of biomedical papers with technical summaries and PLSs written by the authors, and benchmark multiple advanced controllable abstractive and extractive summarization models based on pre-trained language models (PLMs) with prevalent controlling and generation techniques. Moreover, we propose a novel masked language model (MLM) based metric and its variant to effectively evaluate the readability discrepancy between lay and technical summaries. Experimental results from automated and human evaluations show that though current control techniques allow for a certain degree of readability adjustment during generation, the performance of existing controllable summarization methods is far from desirable in this task."
+  },
+  {
+    "paperId": "6cdb491e4db7394ab4726f7e653b6dc4fa25094d",
+    "externalIds": {
+      "DBLP": "conf/ijcai/Peng22",
+      "ArXiv": "2209.12099",
+      "DOI": "10.24963/ijcai.2022/818",
+      "CorpusId": 250630700
+    },
+    "url": "https://www.semanticscholar.org/paper/6cdb491e4db7394ab4726f7e653b6dc4fa25094d",
+    "title": "Controllable Text Generation for Open-Domain Creativity and Fairness",
+    "venue": "International Joint Conference on Artificial Intelligence",
+    "year": 2022,
+    "citationCount": 8,
+    "openAccessPdf": {
+      "url": "https://www.ijcai.org/proceedings/2022/0818.pdf",
+      "status": "BRONZE",
+      "license": null,
+      "disclaimer": "Notice: Paper or abstract available at https://arxiv.org/abs/2209.12099, which is subject to the license by the author or copyright owner provided with this content. Please go to the source to verify the license and copyright information for your use."
+    },
+    "authors": [
+      {
+        "authorId": "3157053",
+        "name": "Nanyun Peng"
+      }
+    ],
+    "abstract": "Recent advances in large pre-trained language models have demonstrated strong results in generating natural languages and significantly improved performances for many natural language generation (NLG) applications such as machine translation and text summarization. However, when the generation tasks are more open-ended and the content is under-specified, existing techniques struggle to generate long-term coherent and creative content. Moreover, the models exhibit and even amplify social biases that are learned from the training corpora. This happens because the generation models are trained to capture the surface patterns (i.e. sequences of words), instead of capturing underlying semantics and discourse structures, as well as background knowledge including social norms. In this paper, I introduce our recent works on controllable text generation to enhance the creativity and fairness of language generation models. We explore hierarchical generation and constrained decoding, with applications to creative language generation including story, poetry, and figurative languages, and bias mitigation for generation models."
+  },
+  {
+    "paperId": "766107f5e59590cadb6555cbf864ee0e53971b77",
+    "externalIds": {
+      "ACL": "2022.sigdial-1.40",
+      "DBLP": "conf/sigdial/LiuC22",
+      "DOI": "10.18653/v1/2022.sigdial-1.40",
+      "CorpusId": 252847535
+    },
+    "url": "https://www.semanticscholar.org/paper/766107f5e59590cadb6555cbf864ee0e53971b77",
+    "title": "Entity-based De-noising Modeling for Controllable Dialogue Summarization",
+    "venue": "SIGDIAL Conferences",
+    "year": 2022,
+    "citationCount": 7,
+    "openAccessPdf": {
+      "url": "https://aclanthology.org/2022.sigdial-1.40.pdf",
+      "status": "HYBRID",
+      "license": "CCBY",
+      "disclaimer": "Notice: Paper or abstract available at https://aclanthology.org/2022.sigdial-1.40, which is subject to the license by the author or copyright owner provided with this content. Please go to the source to verify the license and copyright information for your use."
+    },
+    "authors": [
+      {
+        "authorId": "49293155",
+        "name": "Zhengyuan Liu"
+      },
+      {
+        "authorId": "2118768398",
+        "name": "Nancy F. Chen"
+      }
+    ],
+    "abstract": "Although fine-tuning pre-trained backbones produces fluent and grammatically-correct text in various language generation tasks, factual consistency in abstractive summarization remains challenging. This challenge is especially thorny for dialogue summarization, where neural models often make inaccurate associations between personal named entities and their respective actions. To tackle this type of hallucination, we present an entity-based de-noising model via text perturbation on reference summaries. We then apply this proposed approach in beam search validation, conditional training augmentation, and inference post-editing. Experimental results on the SAMSum corpus show that state-of-the-art models equipped with our proposed method achieve generation quality improvement in both automatic evaluation and human assessment."
+  },
+  {
+    "paperId": "d4e9bf1d5fab52698a3aa48c65b098ea327deea6",
+    "externalIds": {
+      "DBLP": "conf/emnlp/HeKMRX22",
+      "ACL": "2022.emnlp-main.396",
+      "ArXiv": "2012.04281",
+      "MAG": "3111372071",
+      "DOI": "10.18653/v1/2022.emnlp-main.396",
+      "CorpusId": 227745074
+    },
+    "url": "https://www.semanticscholar.org/paper/d4e9bf1d5fab52698a3aa48c65b098ea327deea6",
+    "title": "CTRLsum: Towards Generic Controllable Text Summarization",
+    "venue": "Conference on Empirical Methods in Natural Language Processing",
+    "year": 2020,
+    "citationCount": 157,
+    "openAccessPdf": {
+      "url": "https://aclanthology.org/2022.emnlp-main.396.pdf",
+      "status": "HYBRID",
+      "license": "CCBY",
+      "disclaimer": "Notice: Paper or abstract available at https://arxiv.org/abs/2012.04281, which is subject to the license by the author or copyright owner provided with this content. Please go to the source to verify the license and copyright information for your use."
+    },
+    "authors": [
+      {
+        "authorId": "2109932032",
+        "name": "Junxian He"
+      },
+      {
+        "authorId": "51232396",
+        "name": "Wojciech Kryscinski"
+      },
+      {
+        "authorId": "143775536",
+        "name": "Bryan McCann"
+      },
+      {
+        "authorId": "8937909",
+        "name": "Nazneen Rajani"
+      },
+      {
+        "authorId": "2228109",
+        "name": "Caiming Xiong"
+      }
+    ],
+    "abstract": "Current summarization systems yield generic summaries that are disconnected from users\u2019 preferences and expectations. To address this limitation, we present CTRLsum, a generic framework to control generated summaries through a set of keywords. During training keywords are extracted automatically without requiring additional human annotations. At test time CTRLsum features a control function to map control signal to keywords; through engineering the control function, the same trained model is able to be applied to control summaries on various dimensions, while neither affecting the model training process nor the pretrained models. We additionally explore the combination of keywords and text prompts for more control tasks. Experiments demonstrate the effectiveness of CTRLsum on three domains of summarization datasets and five control tasks: (1) entity-centric and (2) length-controllable summarization, (3) contribution summarization on scientific papers, (4) invention purpose summarization on patent filings, and (5) question-guided summarization on news articles. Moreover, when used in a standard, unconstrained summarization setting, CTRLsum is comparable or better than strong pretrained systems."
+  }
+]

@@ -1,0 +1,10 @@
+\section{Discussion}
+\label{sec:discussion}
+
+\para{{\bf why does quality improve while compliance drops?}} One interpretation is that exemplar-based steering acts as a weak regularizer: it nudges lexical form toward smoother summaries (slight ROUGE-L increase) while competing with explicit constraint instructions. This trade-off is most visible on extractive and long targets in \samsum, where \vectorsteered outputs become less compliant.
+
+\para{{\bf what do we learn about default summarization constraints?}} The \nocontrol condition reveals stable priors that differ by domain. The same aligned model writes long news summaries but short dialogue summaries, and it preserves moderate extractive overlap without explicit extractive prompts. This supports the claim that summarization behavior includes built-in policies beyond local prompt wording.
+
+\para{{\bf limitations.}} This is a pilot-scale study with 8 examples per dataset in the main evaluation and one run at a single seed. The method is a black-box proxy, not true hidden-state injection, so causal claims about internal mechanisms remain limited. We also do not include human factuality judgments, cost telemetry, or larger ablations over steering strength.
+
+\para{{\bf broader implications.}} For practitioners using API models, prompt-only control remains the stronger baseline for hard constraint satisfaction. For researchers, representation-derived vectors still provide value as diagnostic tools for discovering default model priors and failure modes. Future work should combine vector methods with explicit optimization for compliance, larger samples, and open-weight activation-level interventions.

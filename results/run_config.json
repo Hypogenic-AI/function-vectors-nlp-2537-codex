@@ -1,0 +1,12 @@
+{
+  "pythonhashseed": "not_set",
+  "seed": 42,
+  "model_primary": "gpt-4.1-mini",
+  "model_fallback": "gpt-4.1",
+  "embedding_model": "text-embedding-3-large",
+  "temperature": 0.2,
+  "max_output_tokens": 220,
+  "vector_train_size": 20,
+  "eval_per_dataset": 8,
+  "timestamp": "2026-03-30 00:07:18"
+}

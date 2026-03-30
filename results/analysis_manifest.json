@@ -1,0 +1,10 @@
+{
+  "summary_stats": "results/summary_stats.csv",
+  "stat_tests": "results/stat_tests.csv",
+  "plots": [
+    "results/plots/compliance_by_condition.png",
+    "results/plots/length_control_boxplot.png",
+    "results/plots/style_control_boxplot.png",
+    "results/plots/default_length_by_dataset.png"
+  ]
+}

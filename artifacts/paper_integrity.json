@@ -1,0 +1,52 @@
+[
+  {
+    "file": "papers/1912.08777_pegasus_pre_training_with_extracted_gap_sentences_for_abstractive_summarization.pdf",
+    "ok": true,
+    "pages": 55
+  },
+  {
+    "file": "papers/2012.04281_ctrlsum_towards_generic_controllable_text_summarization.pdf",
+    "ok": true,
+    "pages": 35
+  },
+  {
+    "file": "papers/2203.02155_training_language_models_to_follow_instructions_with_human_feedback.pdf",
+    "ok": true,
+    "pages": 68
+  },
+  {
+    "file": "papers/2308.10248_steering_language_models_with_activation_engineering.pdf",
+    "ok": true,
+    "pages": 32
+  },
+  {
+    "file": "papers/2310.01405_representation_engineering_a_top_down_approach_to_ai_transparency.pdf",
+    "ok": true,
+    "pages": 56
+  },
+  {
+    "file": "papers/2310.03473_controllable_multi_document_summarization_with_llms.pdf",
+    "ok": true,
+    "pages": 7
+  },
+  {
+    "file": "papers/2310.15213_function_vectors_in_large_language_models.pdf",
+    "ok": true,
+    "pages": 52
+  },
+  {
+    "file": "papers/2312.06681_steering_llama_2_via_contrastive_activation_addition.pdf",
+    "ok": true,
+    "pages": 19
+  },
+  {
+    "file": "papers/2403.13780_information_theoretic_distillation_for_reference_less_summarization.pdf",
+    "ok": true,
+    "pages": 27
+  },
+  {
+    "file": "papers/2411.12460_exploring_iterative_controllable_summarization_with_llms.pdf",
+    "ok": true,
+    "pages": 17
+  }
+]

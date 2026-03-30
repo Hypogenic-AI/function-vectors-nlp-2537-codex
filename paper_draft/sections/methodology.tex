@@ -1,0 +1,30 @@
+\section{Methodology}
+\label{sec:methodology}
+
+\subsection{Problem Setup}
+We test four hypotheses: (H1) function-vector-style interventions can steer summarization attributes, (H2) directionality follows vector polarity, (H3) vector steering outperforms prompt-only control, and (H4) effects transfer across datasets. Because proprietary APIs do not expose hidden activations, we operationalize a black-box proxy that preserves the core contrastive-direction idea from function vectors \cite{todd2024functionvectors}.
+
+\subsection{Datasets and Data Quality}
+We use local Hugging Face copies of \cnndm (subset split 2000/500/500), \xsum (subset split 2000/500/500), and \samsum (14731/818/819). Missing-value rate is 0\% for source and reference text across all datasets. Duplicate source counts are 110 (\cnndm), 1 (\xsum), and 569 (\samsum). Three-sigma source-length outliers are 26, 49, and 275 respectively; reference-length outliers are 4, 34, and 134. We preserve official train/validation/test partitions and sample with fixed seed 42.
+
+\subsection{Function-Vector-Inspired Proxy}
+\para{Contrastive vector construction.} From 20 \cnndm training examples, we generate paired summaries under contrastive prompts (short vs. long; extractive vs. abstractive) with \gptmini at temperature 0.2. We embed outputs with \embedmodel and compute centroid differences:
+\begin{equation}
+\vv_{\text{len}} = \bar{\ve}_{\text{short}} - \bar{\ve}_{\text{long}}, \qquad
+\vv_{\text{style}} = \bar{\ve}_{\text{extractive}} - \bar{\ve}_{\text{abstractive}}.
+\end{equation}
+
+\para{Steering at inference.} For each evaluation document, we retrieve two vector-aligned anchor exemplars and prepend them as controlled demonstrations. We compare three conditions per target: \nocontrol baseline, \promptonly control instruction, and \vectorsteered (same instruction plus vector-selected anchors).
+
+\subsection{Experimental Protocol}
+Main evaluation uses 8 test examples from each dataset (24 total). For each example, we evaluate four targets: short, long, extractive, and abstractive. Decoding uses `max\_output\_tokens=220`, temperature 0.2, and seed 42. Runtime is approximately 14 minutes. Experiments are API-based; detected local GPUs are not used for inference.
+
+\subsection{Metrics and Statistics}
+We report ROUGE-1/2/L, summary word count, and extractive trigram overlap. Compliance is a target-specific binary threshold metric. For matched comparisons between \vectorsteered and \promptonly, we run paired t-tests and Wilcoxon signed-rank tests, compute bootstrap 95\% confidence intervals for mean differences, estimate Cohen's $d$, and apply Benjamini--Hochberg FDR correction at $q=0.05$.
+
+\subsection{Baselines}
+\begin{itemize}[leftmargin=*,itemsep=0pt,topsep=0pt]
+    \item \nocontrol: generic summarization instruction with no explicit attribute constraint.
+    \item \promptonly: explicit attribute instruction (short, long, extractive, abstractive).
+    \item \vectorsteered: \promptonly plus vector-aligned exemplar anchors.
+\end{itemize}

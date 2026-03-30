@@ -1,0 +1,10 @@
+\section{Related Work}
+\label{sec:related_work}
+
+\para{Function vectors and activation steering.} Function vectors identify compact task-carrying directions and show that injecting them can recover in-context behavior without full demonstrations \cite{todd2024functionvectors}. Activation addition and related steering methods similarly use contrastive directions to shift generation behavior \cite{turner2023actadd,rimsky2023caa}. Representation engineering extends this perspective to higher-level behavioral attributes and control probes \cite{zou2023repe}. Unlike these studies, we test summarization-specific control in an API-only setting where direct hidden-state intervention is not available.
+
+\para{Controllable summarization.} Controlled summarization has mostly used explicit conditioning, such as control tokens and keyword guidance \cite{he2020ctrlsum}, policy-based coverage/coherence control \cite{kurisinkel2023controllable}, or iterative instruction loops \cite{do2024iterative}. These methods show that control is feasible, but they do not ask whether compact representation directions can serve as reusable control objects across datasets.
+
+\para{Alignment and default generation priors.} RLHF-style alignment changes what models consider acceptable outputs \cite{ouyang2022instructgpt}. In summarization, these preferences can appear as default brevity or abstraction tendencies even without explicit control instructions. Our work complements prior steering research by measuring these defaults directly and using them as an analysis target rather than only an optimization objective.
+
+\para{Positioning of this work.} We bridge mechanistic steering and controllable summarization by testing a function-vector-inspired proxy on realistic black-box APIs. Our focus is not to claim a new state-of-the-art controller; it is to determine whether vector-style directions provide incremental compliance gains over strong prompt controls and whether they reveal latent summarization constraints.

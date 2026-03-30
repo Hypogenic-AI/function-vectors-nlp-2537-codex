@@ -1,0 +1,4 @@
+dataset,train,validation,test,missing_source_pct,missing_ref_pct,duplicate_sources,source_words_mean,summary_words_mean,outlier_source_len_3sigma,outlier_ref_len_3sigma
+cnn_dailymail_3_0_0,2000,500,500,0.0,0.0,110,598.0,40.2,26,4
+xsum,2000,500,500,0.0,0.0,1,380.2,21.2,49,34
+samsum,14731,818,819,0.0,0.0,569,93.8,20.3,275,134

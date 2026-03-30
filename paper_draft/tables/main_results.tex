@@ -1,0 +1,15 @@
+\begin{table}[t]
+\centering
+\caption{Pooled non-baseline results across all targets and datasets (24 examples, 96 controlled outputs). Best values are in \textbf{bold} per metric direction.}
+\label{tab:main_results}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Method & ROUGE-L $\uparrow$ & Compliance $\uparrow$ & Summary Words & Extractive Overlap \\
+\midrule
+\promptonly & 0.163 $\pm$ 0.081 & \textbf{0.844 $\pm$ 0.365} & 102.8 $\pm$ 53.1 & \textbf{0.234 $\pm$ 0.222} \\
+\vectorsteered & \textbf{0.174 $\pm$ 0.089} & 0.802 $\pm$ 0.401 & 98.2 $\pm$ 53.4 & 0.212 $\pm$ 0.213 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
